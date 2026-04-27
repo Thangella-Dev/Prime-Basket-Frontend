@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+Disallow: /account
+Disallow: /account/
+Disallow: /cart
+Disallow: /wishlist
+Disallow: /checkout
+Disallow: /order-success
+
+Sitemap: https://www.primebasket.com/sitemap.xml

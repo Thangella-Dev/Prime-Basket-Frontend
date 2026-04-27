@@ -1,0 +1,5 @@
+Contact: mailto:support@primebasket.com
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: en, sw
+Canonical: https://www.primebasket.com/security.txt
+Policy: https://www.primebasket.com/privacy-policy
