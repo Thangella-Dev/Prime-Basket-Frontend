@@ -61,6 +61,11 @@ export default function HeroSlider({ language = "en" }) {
   const autoSlideRef = useRef(null);
 
   useEffect(() => {
+    setCurrent(0);
+    setIsPaused(false);
+  }, [language]);
+
+  useEffect(() => {
     if (isPaused) return undefined;
 
     autoSlideRef.current = setInterval(() => {
@@ -82,7 +87,6 @@ export default function HeroSlider({ language = "en" }) {
     >
       <div
         className="slider-track"
-        style={{ transform: `translate3d(-${current * 100}%, 0, 0)` }}
       >
         {slides.map((slide, i) => (
           <div key={i} className={`slide${i === current ? " active" : ""}`}>
