@@ -16,6 +16,7 @@ Prime Basket currently supports:
 - chatbot widget and AI integration hooks
 - SEO, geo-SEO, social preview, and structured metadata support
 - premium startup loading screen, route loaders, and skeleton loading states
+- inline in-app feedback for account, address, cart, and support flows instead of intrusive browser alerts
 
 ## Current Tech Stack
 
@@ -31,6 +32,8 @@ Prime Basket currently supports:
 
 This project is in a strong frontend production-candidate state.
 
+It is not honest to call it "perfect production-ready" yet.
+
 It is already good for:
 
 - advanced UI demos
@@ -38,6 +41,7 @@ It is already good for:
 - backend integration
 - cloud deployment preparation
 - SEO and discoverability groundwork
+- real QA handoff and backend-team integration work
 
 It is not yet a full live commerce platform by frontend code alone. Final production launch still requires backend and cloud completion for:
 
@@ -47,6 +51,7 @@ It is not yet a full live commerce platform by frontend code alone. Final produc
 - strict Firebase security rules
 - production monitoring and logging
 - secrets management and cloud rollout
+- final cross-device production QA after backend integration
 
 ## Major Improvements Completed So Far
 
@@ -65,6 +70,12 @@ It is not yet a full live commerce platform by frontend code alone. Final produc
 - upgraded product, deals, and rail loading states with premium skeleton loaders
 - refreshed key high-visibility icons across header, hero, chatbot, footer, and cart touchpoints
 - made the Prime Basket logo return the home page view to the top
+- replaced account, help, address, and cart browser-alert interruptions with inline product-style notices
+- completed a fresh frontend audit pass and production build verification on April 27, 2026
+- aligned mobile header actions, notifications, basket placement, and badge positioning
+- tightened mobile category rail width so product cards have better usable space
+- fixed checkout/payment currency display to follow active language
+- reduced oversized home hero and promo sections for better first-screen balance
 
 ## Local Development
 
@@ -140,6 +151,41 @@ The frontend already includes:
 - improved responsive UI behavior
 - premium loading and lazy-state UX
 - stronger perceived quality for mobile and desktop shoppers
+- more production-friendly in-app feedback handling for common user actions
+- cleaner mobile header/navigation behavior
+- mobile category/product layouts that are much closer to app-style commerce UX
+
+## Latest QA and Audit Pass
+
+The latest audit pass focused on:
+
+- user-facing interaction quality
+- runtime stability
+- production-friendly UX behavior
+- build verification
+
+Completed in this pass:
+
+- removed intrusive `alert()`-based feedback from account, address, cart, reorder, and support flows
+- replaced those interruptions with inline notices that fit the Prime Basket UI better
+- re-verified the production build successfully on April 27, 2026
+- completed another mobile UX tightening pass across header, category browsing, checkout presentation, promo sizing, and currency behavior
+
+Important note:
+
+- the production build is verified locally
+- a full deployed browser/device matrix QA pass is still recommended before final launch
+
+## Can Real Users Use It After Backend Connection?
+
+After real backend services, cloud rules, and payment/auth integrations are connected, this app is close to a real-user-ready level from the frontend side.
+
+However, before public launch, it should still go through:
+
+- deployed Vercel smoke testing
+- real mobile-device QA
+- auth/payment/order end-to-end validation
+- production monitoring and rollback readiness checks
 
 ## Still Required Before Full Launch
 

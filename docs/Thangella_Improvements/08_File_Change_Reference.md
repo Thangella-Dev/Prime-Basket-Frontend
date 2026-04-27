@@ -94,6 +94,7 @@ What changed:
 - map picker support
 - coordinate input support
 - action button visibility improvements
+- inline account/cart/address/support notices replacing browser alert popups
 
 ## AI Chat and Persistence
 
@@ -124,6 +125,7 @@ What changed:
 - env documentation
 - SEO file generation at build time
 - CSP and browser-permissions hardening
+- latest QA and audit status documentation updates
 
 ## Public SEO Files
 
@@ -141,3 +143,15 @@ What changed:
 
 - SEO public file generation
 - removal of helper tooling from public deployment surface
+
+## Audit and Handoff Documentation
+
+- `docs/Thangella_Improvements/README.md`
+- `docs/Thangella_Improvements/03_Functional_and_Stability_Fixes.md`
+- `docs/Thangella_Improvements/12_Audit_and_QA_Update_2026_04_27.md`
+
+What changed:
+
+- latest audit summary
+- latest verification notes
+- latest UX/stability cleanup references

@@ -24,6 +24,7 @@ const BANKS = [
 
 export default function PaymentPage({ cart, total, delivery, address, onBack, onSuccess, language = "en" }) {
   const t = useT(language);
+  const currency = language === "ke" ? "KES " : "₹";
   const [method, setMethod]         = useState("upi");
   const [upiApp, setUpiApp]         = useState("gpay");
   const [upiId, setUpiId]           = useState("");
@@ -488,7 +489,7 @@ export default function PaymentPage({ cart, total, delivery, address, onBack, on
                               Cash on Delivery
                             </div>
                             <p className="pay-cod-note">{t.payment.codNote}</p>
-                            <span className="pay-cod-fee">₹20 {t.payment.codFee}</span>
+                    <span className="pay-cod-fee">{currency}20 {t.payment.codFee}</span>
                           </div>
                         )}
                       </div>
@@ -517,7 +518,7 @@ export default function PaymentPage({ cart, total, delivery, address, onBack, on
                         {translatedName}
                         <div className="pay-summary-qty">Qty: {item.quantity}</div>
                       </div>
-                      <div className="pay-summary-price">₹{(price * item.quantity).toFixed(2)}</div>
+                      <div className="pay-summary-price">{currency}{(price * item.quantity).toFixed(2)}</div>
                     </div>
                   );
                 })}
@@ -526,25 +527,25 @@ export default function PaymentPage({ cart, total, delivery, address, onBack, on
               <div className="pay-summary-rows">
                 <div className="pay-summary-row">
                   <span>{t.cart.subtotal} ({itemCount} {itemCount !== 1 ? t.cart.itemsCountPlural : t.cart.itemsCount})</span>
-                  <span style={{ fontWeight: 700 }}>₹{(total - delivery).toFixed(2)}</span>
+                  <span style={{ fontWeight: 700 }}>{currency}{(total - delivery).toFixed(2)}</span>
                 </div>
                 <div className="pay-summary-row">
                   <span>{t.cart.delivery}</span>
                   <span>
                     {delivery === 0
                       ? <span className="pay-free-tag">{t.cart.free}</span>
-                      : `₹${delivery}`}
+                      : `${currency}${delivery}`}
                   </span>
                 </div>
                 {method === "cod" && (
                   <div className="pay-summary-row">
                     <span>COD Fee</span>
-                    <span style={{ fontWeight: 700 }}>₹20.00</span>
+                    <span style={{ fontWeight: 700 }}>{currency}20.00</span>
                   </div>
                 )}
                 <div className="pay-summary-row total">
                   <span>{t.cart.total}</span>
-                  <span style={{ color: "#1d5ba0" }}>₹{(total + (method === "cod" ? 20 : 0)).toFixed(2)}</span>
+                  <span style={{ color: "#1d5ba0" }}>{currency}{(total + (method === "cod" ? 20 : 0)).toFixed(2)}</span>
                 </div>
               </div>
 
@@ -565,7 +566,7 @@ export default function PaymentPage({ cart, total, delivery, address, onBack, on
               >
                 {placing
                   ? <><div className="pay-spinner"></div> {t.order.processing}...</>
-                  : <><i className="fas fa-lock"></i> {t.payment.payNow} ₹{(total + (method === "cod" ? 20 : 0)).toFixed(2)}</>
+                  : <><i className="fas fa-lock"></i> {t.payment.payNow} {currency}{(total + (method === "cod" ? 20 : 0)).toFixed(2)}</>
                 }
               </button>
 

@@ -23,6 +23,9 @@ Run final QA across:
 - category deep links
 - address flow
 - cart, wishlist, account, checkout
+- notification behavior and mobile header actions
+- language-linked currency behavior in cart and payment flows
+- mobile category rail width and product-card balance
 
 ## Recommended Product Maturity Improvements
 
@@ -86,3 +89,14 @@ The highest-value next work is:
 - cloud/database rules
 - payment and order integrity
 - monitoring and operational readiness
+
+## Plain-English Launch Position
+
+The app is now much closer to launch than to prototype status.
+
+But the safe launch order should still be:
+
+1. connect backend and cloud services
+2. validate auth, payment, order, and AI flows in deployed environments
+3. run real device QA
+4. launch with monitoring and rollback readiness

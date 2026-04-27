@@ -17,6 +17,7 @@
 - Added manual latitude and longitude entry support.
 - Added reverse location filling support from coordinate input where possible.
 - Added map fallback behavior if static preview/map provider content fails.
+- Replaced blocking validation alerts with inline modal error messaging for a smoother checkout/address experience.
 
 ## Map Selection Behavior
 
@@ -59,6 +60,12 @@ That means:
 - Improved side drawer behavior so it opens as a proper overlay instead of getting trapped inside header/page stacking issues.
 - Locked background app interaction while the drawer is open.
 
+## Interaction Feedback Quality
+
+- Replaced browser `alert()` popups in profile save, address management, cart address handling, reorder actions, and help/reporting flows.
+- Added inline product-style notices so user actions now feel consistent with the rest of the UI.
+- Reduced disruptive browser-native interruptions that can feel unstable or unfinished in production.
+
 ## Console Cleanup
 
 - Removed invalid custom font loading that was causing browser font decode warnings.
@@ -70,3 +77,7 @@ That means:
 - Added premium lazy-route loader support for suspense-based page transitions.
 - Replaced plain placeholder blocks with richer skeleton loading states in key product surfaces.
 - Improved perceived app quality during data and route loading.
+
+## Latest Verification Note
+
+- The production build was re-verified successfully after the latest interaction-feedback cleanup on April 27, 2026.

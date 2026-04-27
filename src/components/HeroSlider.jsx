@@ -80,55 +80,60 @@ export default function HeroSlider({ language = "en" }) {
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
-      {slides.map((slide, i) => (
-        <div key={i} className={`slide${i === current ? " active" : ""}`}>
-          <div className="content">
-            <div className="hero-top-row">
-              <div className="hero-eyebrow">
-                <span className="hero-eyebrow-dot"></span>
-                {heroUi.eyebrow}
-              </div>
-              <div className="hero-copy-block">
-                <h1>
-                  {slide.title.split("\n").map((line, j) => (
-                    <span key={j}>{line}{j === 0 && <br />}</span>
-                  ))}
-                </h1>
-                <p>{slide.desc}</p>
-              </div>
-              <div className="image-container">
-                <div className="hero-media-card">
-                  <div className="hero-floating-chip">
-                    <i className="fas fa-crown"></i>
-                    {heroUi.floating}
+      <div
+        className="slider-track"
+        style={{ transform: `translate3d(-${current * 100}%, 0, 0)` }}
+      >
+        {slides.map((slide, i) => (
+          <div key={i} className={`slide${i === current ? " active" : ""}`}>
+            <div className="content">
+              <div className="hero-top-row">
+                <div className="hero-eyebrow">
+                  <span className="hero-eyebrow-dot"></span>
+                  {heroUi.eyebrow}
+                </div>
+                <div className="hero-copy-block">
+                  <h1>
+                    {slide.title.split("\n").map((line, j) => (
+                      <span key={j}>{line}{j === 0 && <br />}</span>
+                    ))}
+                  </h1>
+                  <p>{slide.desc}</p>
+                </div>
+                <div className="image-container">
+                  <div className="hero-media-card">
+                    <div className="hero-floating-chip">
+                      <i className="fas fa-crown"></i>
+                      {heroUi.floating}
+                    </div>
+                    <img src={slide.img} alt={slide.alt} />
                   </div>
-                  <img src={slide.img} alt={slide.alt} />
                 </div>
               </div>
-            </div>
-            <div className="hero-trust-row">
-              {heroUi.trust.map((item) => (
-                <span key={item} className="hero-trust-pill">{item}</span>
-              ))}
-            </div>
-            <div className="hero-actions">
-              <form className="subscribe" onSubmit={(e) => e.preventDefault()}>
-                <input type="email" placeholder={t.home.emailPlaceholder} required />
-                <button type="submit">{t.home.subscribe}</button>
-              </form>
-              <a href="#pGrid" className="hero-secondary-btn">{heroUi.secondaryCta}</a>
-            </div>
-            <div className="hero-stats">
-              {heroStats.map((stat) => (
-                <div key={stat.label} className="hero-stat-card">
-                  <strong>{stat.value}</strong>
-                  <span>{stat.label}</span>
-                </div>
-              ))}
+              <div className="hero-trust-row">
+                {heroUi.trust.map((item) => (
+                  <span key={item} className="hero-trust-pill">{item}</span>
+                ))}
+              </div>
+              <div className="hero-actions">
+                <form className="subscribe" onSubmit={(e) => e.preventDefault()}>
+                  <input type="email" placeholder={t.home.emailPlaceholder} required />
+                  <button type="submit">{t.home.subscribe}</button>
+                </form>
+                <a href="#pGrid" className="hero-secondary-btn">{heroUi.secondaryCta}</a>
+              </div>
+              <div className="hero-stats">
+                {heroStats.map((stat) => (
+                  <div key={stat.label} className="hero-stat-card">
+                    <strong>{stat.value}</strong>
+                    <span>{stat.label}</span>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
-        </div>
-      ))}
+        ))}
+      </div>
 
       <div className="dots">
         {slides.map((_, i) => (

@@ -6,7 +6,7 @@ Prime Basket Frontend Improvement Update and Current Readiness Status
 
 ## Mail Draft
 
-Hi [Team Lead Name],
+Hi Kishor,
 
 I wanted to share a detailed update on the Prime Basket frontend improvement work completed so far.
 
@@ -35,6 +35,7 @@ From a frontend perspective, the application is now in a much stronger state for
 - stakeholder demos
 - backend integration
 - deployment preparation
+
 - SEO indexing readiness
 - responsive user experience across mobile and desktop
 - production-focused handoff to backend and QA teams
@@ -65,4 +66,4 @@ If needed, I can next support one of these tracks:
 4. Flutter migration planning and module breakdown
 
 Regards,  
-[Your Name]
+Thangella G

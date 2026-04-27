@@ -24,6 +24,13 @@ export default function SearchBox({ onCategorySelect, onOpenProduct, mobile = fa
     return () => document.removeEventListener("mousedown", handler);
   }, []);
 
+  useEffect(() => {
+    if (!query.trim()) return;
+    const nextResults = search(query);
+    setResults(nextResults);
+    setOpen(nextResults.categories.length > 0 || nextResults.products.length > 0);
+  }, [indexReady, query, search]);
+
   const handleInput = (e) => {
     const val = e.target.value;
     setQuery(val);

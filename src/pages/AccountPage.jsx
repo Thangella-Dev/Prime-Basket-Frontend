@@ -105,6 +105,7 @@ function Profile({ user, t }) {
   const [name,  setName]  = useState(user?.name  || "");
   const [email, setEmail] = useState(user?.email || "");
   const [phone, setPhone] = useState(user?.phone || "");
+  const [saveNotice, setSaveNotice] = useState("");
 
   const handlePhotoChange = (e) => {
     const file = e.target.files[0];
@@ -117,10 +118,10 @@ function Profile({ user, t }) {
       const updated = { ...saved, name, email, phone };
       safeLocalSet("user", JSON.stringify(updated));
       setIsEditing(false);
-      alert(t.account.details + " saved!");
+      setSaveNotice(`${t.account.details} saved.`);
     } catch {
       setIsEditing(false);
-      alert(t.account.details + " saved!");
+      setSaveNotice(`${t.account.details} saved.`);
     }
   };
 
@@ -130,13 +131,22 @@ function Profile({ user, t }) {
         <h2 style={{ fontSize: "1.8rem", color: "#253d4e", margin: 0 }}>{t.account.details}</h2>
         {!isEditing && (
           <button 
-            onClick={() => setIsEditing(true)}
+            onClick={() => {
+              setSaveNotice("");
+              setIsEditing(true);
+            }}
             style={{ padding: "8px 20px", borderRadius: "8px", border: "1px solid #1d5ba0", background: "transparent", color: "#1d5ba0", fontWeight: 700, cursor: "pointer" }}
           >
             EDIT
           </button>
         )}
       </div>
+
+      {saveNotice && (
+        <div style={{ marginBottom: "18px", padding: "12px 14px", borderRadius: "12px", background: "#eef5ff", border: "1px solid rgba(29, 91, 160, 0.14)", color: "#1d5ba0", fontSize: "0.9rem", fontWeight: 700 }}>
+          {saveNotice}
+        </div>
+      )}
 
       <div style={{ display: "flex", gap: "40px", flexWrap: "wrap" }}>
         <div className="profile-photo-section" style={{ position: "relative" }}>
@@ -316,6 +326,7 @@ export function AddressSection({ t }) {
   const [editIndex,   setEditIndex]   = useState(null);
   const [showOptions, setShowOptions] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [addressNotice, setAddressNotice] = useState("");
 
   // Persist whenever addresses change
   useEffect(() => { saveAddresses(addresses); }, [addresses]);
@@ -333,30 +344,45 @@ export function AddressSection({ t }) {
       updated[editIndex] = newAddr;
       setAddresses(updated);
       setEditIndex(null);
+      setAddressNotice("Address updated successfully.");
     } else {
-      if (addresses.length >= 5) { alert("Maximum 5 addresses allowed"); return; }
+      if (addresses.length >= 5) {
+        setAddressNotice("Maximum 5 addresses allowed.");
+        return;
+      }
       setAddresses([...addresses, newAddr]);
+      setAddressNotice("Address added successfully.");
     }
     setIsModalOpen(false);
     setShowOptions(false);
   };
 
-  const deleteAddress = (i) => setAddresses(addresses.filter((_, idx) => idx !== i));
+  const deleteAddress = (i) => {
+    setAddresses(addresses.filter((_, idx) => idx !== i));
+    setAddressNotice("Address removed.");
+  };
 
   const editAddress = (i) => {
     setEditIndex(i);
+    setAddressNotice("");
     setIsModalOpen(true);
   };
 
   return (
     <div className="address-card">
 
-      <div className="add-address-bar" onClick={() => { setIsModalOpen(true); setEditIndex(null); }}>
+      <div className="add-address-bar" onClick={() => { setAddressNotice(""); setIsModalOpen(true); setEditIndex(null); }}>
         <span className="plus" style={{ color: "#1d5ba0", fontSize: "1.2rem", fontWeight: 700, marginRight: "8px" }}>+</span>
         <span style={{ color: "#1d5ba0", fontWeight: 700 }}>{t.cart.addNewAddress}</span>
       </div>
 
       <h3 style={{ fontSize: "1.2rem", color: "#253d4e", marginTop: "20px", marginBottom: "15px" }}>{t.account.addresses}</h3>
+
+      {addressNotice && (
+        <div style={{ marginBottom: "16px", padding: "12px 14px", borderRadius: "12px", background: "#eef5ff", border: "1px solid rgba(29, 91, 160, 0.14)", color: "#1d5ba0", fontSize: "0.9rem", fontWeight: 700 }}>
+          {addressNotice}
+        </div>
+      )}
 
       <AddressModal 
         isOpen={isModalOpen}
@@ -430,6 +456,7 @@ export function AddressSection({ t }) {
 /* ─── Recently Ordered Component ─────────────────────────────────── */
 
 function RecentOrdersSection({ t }) {
+  const [basketNotice, setBasketNotice] = useState("");
   const recentItems = [
     { name: "Milk",  price: "₹40"  },
     { name: "Eggs",  price: "₹120" },
@@ -440,6 +467,11 @@ function RecentOrdersSection({ t }) {
   return (
     <div className="recent-card">
       <h2>{t.home.recentlyAdded}</h2>
+      {basketNotice && (
+        <div style={{ marginBottom: "16px", padding: "12px 14px", borderRadius: "12px", background: "#eef5ff", border: "1px solid rgba(29, 91, 160, 0.14)", color: "#1d5ba0", fontSize: "0.9rem", fontWeight: 700 }}>
+          {basketNotice}
+        </div>
+      )}
       <div className="recent-list">
         {recentItems.map((item, i) => {
           const translatedName = t.products?.[item.name] || item.name;
@@ -449,7 +481,7 @@ function RecentOrdersSection({ t }) {
                 <strong>{translatedName}</strong>
                 <p>{item.price}</p>
               </div>
-              <button onClick={() => alert(translatedName + " added to basket")}>
+              <button onClick={() => setBasketNotice(`${translatedName} added to basket.`)}>
                 Order Again
               </button>
             </div>
@@ -524,6 +556,7 @@ function PaymentsSection({ t }) {
 
 function HelpSection({ t }) {
   const [openCategory, setOpenCategory] = useState(null);
+  const [helpNotice, setHelpNotice] = useState("");
 
   const toggle = (cat) => setOpenCategory(openCategory === cat ? null : cat);
 
@@ -558,14 +591,20 @@ function HelpSection({ t }) {
     <div className="help-card">
       <h2>{t.links.helpTicket}</h2>
 
+      {helpNotice && (
+        <div style={{ marginBottom: "16px", padding: "12px 14px", borderRadius: "12px", background: "#eef5ff", border: "1px solid rgba(29, 91, 160, 0.14)", color: "#1d5ba0", fontSize: "0.9rem", fontWeight: 700 }}>
+          {helpNotice}
+        </div>
+      )}
+
       <div className="help-options">
         <button onClick={() => { window.location.href = "mailto:support@primebasket.com?subject=Prime Basket Support Request"; }}>
           Contact Support
         </button>
-        <button onClick={() => alert("Complaint form will open here.")}>
+        <button onClick={() => setHelpNotice("Complaint form will be available in the next support update. Please use Contact Support for now.")}>
           Raise Complaint
         </button>
-        <button onClick={() => alert("Please provide the Order ID and describe the issue.")}>
+        <button onClick={() => setHelpNotice("Please share the Order ID and a short issue summary through Contact Support so the team can help quickly.")}>
           Report Order Issue
         </button>
       </div>

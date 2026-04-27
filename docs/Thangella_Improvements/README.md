@@ -1,6 +1,6 @@
 # Thangella Improvements
 
-Last updated: April 26, 2026
+Last updated: April 27, 2026
 
 ## Purpose
 
@@ -51,6 +51,9 @@ understand exactly what changed, what is ready, what still depends on backend/cl
 11. `11_Team_Lead_Update_Email.md`
    Ready-to-send status update mail summarizing the completed work across UI, stability, SEO, production hardening, and next backend/cloud steps.
 
+12. `12_Audit_and_QA_Update_2026_04_27.md`
+   Latest frontend audit and QA update covering alert-removal cleanup, account/cart/support flow polish, build verification, and the current honest verification scope.
+
 ## Additional Project Docs
 
 - Root `README.md`
@@ -75,10 +78,12 @@ The application frontend is now in a much stronger real-world state for:
 - deployment structure
 - browser persistence behavior
 - loading-state polish and premium perceived quality
+- inline product-style feedback instead of browser alert interruptions in key user flows
+- stronger mobile navigation, category browsing balance, and language-linked checkout currency behavior
 
 ## Important Honest Note
 
-This application is now a strong frontend production candidate, but it is not a complete live commerce stack by frontend code alone.
+This application is now a strong frontend production candidate, but it is not a complete live commerce stack by frontend code alone, and it should not be described as "perfect production-ready" yet.
 
 Still required before full launch:
 
@@ -88,5 +93,6 @@ Still required before full launch:
 - payment backend and webhook validation
 - production monitoring/logging
 - final cloud/domain rollout
+- final deployed cross-device QA after backend integration
 
 Please read the backend and next-step documents before final deployment.

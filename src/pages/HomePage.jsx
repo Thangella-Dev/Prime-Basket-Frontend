@@ -4,6 +4,7 @@ import { ref, get } from "firebase/database";
 import { useT } from "../i18n/translations";
 import { KENYA_ALL_PRODUCTS, KENYA_DEALS, KENYA_SECTIONS } from "../data/kenya_products";
 import { safeSessionGet, safeSessionRemove, safeSessionSet } from "../utils/safeStorage";
+import HeroSlider from "../components/HeroSlider";
 
 const ALL_CATS = [
   "rice", "oil", "wheat-flour", "salt", "sugar", "chilli-powder",
@@ -572,9 +573,12 @@ export default function HomePage({
 
   return (
     <>
-      <section className="home-intro">
+      <section className="home-showcase">
         <div className="container">
-          <div className="home-intro-grid">
+          <div className="home-showcase-grid">
+            <div className="home-showcase-hero">
+              <HeroSlider language={language} />
+            </div>
             <div className="home-intro-copy">
               <span className="section-kicker">{homeUi.kicker}</span>
               <h2 className="home-intro-title">{homeUi.title}</h2>

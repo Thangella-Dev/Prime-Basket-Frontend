@@ -21,6 +21,7 @@ export default function ChatbotWidget({
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   const isHome = currentPage === "home";
+  const isCheckoutFlow = currentPage === "cart" || currentPage === "payment";
 
   useEffect(() => {
     if (typeof document === "undefined") return undefined;
@@ -78,8 +79,8 @@ export default function ChatbotWidget({
   );
 
   const showTopButton = useMemo(
-    () => !open && showScrollTop && !drawerOpen,
-    [drawerOpen, open, showScrollTop]
+    () => !isCheckoutFlow && !open && showScrollTop && !drawerOpen,
+    [drawerOpen, isCheckoutFlow, open, showScrollTop]
   );
 
   return (

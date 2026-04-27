@@ -47,6 +47,8 @@
 - frontend persistence behavior
 - dark mode and responsive behavior
 - cleaner public build output
+- premium loading behavior and cleaner in-app feedback flows
+- stronger mobile commerce navigation and category browsing structure
 
 ## What Is Still Not Fully Finished for Live Commerce
 
@@ -55,6 +57,17 @@
 - payment webhook/backend validation
 - Firebase rules and cloud enforcement
 - monitoring, logging, alerts, analytics review
+- deployed browser/device QA after backend connection
+
+## Honest Deployment Position
+
+The frontend is now strong enough to connect real backend/cloud services and move into launch-preparation work.
+
+That means:
+
+- frontend polish is no longer the main blocker
+- backend security and commerce integrity are now the main blockers
+- a real release should still wait for deployed QA after the backend is connected
 
 ## Deployment Recommendation
 

@@ -2,7 +2,6 @@
 import { useState, useEffect, useLayoutEffect, useRef, useCallback, lazy, Suspense } from "react";
 import { useAuth } from "./context/AuthContext";
 import Layout from "./components/Layout";
-import HeroSlider from "./components/HeroSlider";
 import PhoneAuthModal from "./components/PhoneAuthModal";
 import PremiumPageLoader from "./components/PremiumPageLoader";
 import HomePage from "./pages/HomePage";
@@ -547,6 +546,7 @@ export default function App() {
           onUpdateQty={updateCartQty}
           onRemove={removeFromCart}
           onOpenProduct={openProduct}
+          onAddCart={addToCart}
           onContinueShopping={goHome}
           onGoAccount={() => { if (isAuthenticated) setPage("account"); else setIsLoginModalOpen(true); }}
           onCheckout={goCheckout}
@@ -629,25 +629,21 @@ export default function App() {
     }
     if (page === "home") {
       return (
-        <>
-          <HeroSlider language={language} />
-          <HomePage
-            onAddCart={addToCart}
-            onDecreaseCart={decreaseQuantity}
-            onCategorySelect={goCategory}
-            onOpenProduct={openProduct}
-            cart={cart}
-            wishlist={wishlist}
-            toggleWishlist={toggleWishlist}
-            language={language}
-          />
-        </>
+        <HomePage
+          onAddCart={addToCart}
+          onDecreaseCart={decreaseQuantity}
+          onCategorySelect={goCategory}
+          onOpenProduct={openProduct}
+          cart={cart}
+          wishlist={wishlist}
+          toggleWishlist={toggleWishlist}
+          language={language}
+        />
       );
     }
 
     return (
       <>
-        <HeroSlider language={language} />
         <HomePage
           onAddCart={addToCart}
           onDecreaseCart={decreaseQuantity}

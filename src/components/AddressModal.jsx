@@ -126,6 +126,7 @@ export default function AddressModal({ isOpen, onClose, onSave, initialData, t }
   useEffect(() => {
     if (!isOpen) return;
     const source = initialData || locationInfo;
+    setLocationError("");
     setMapSelection((prev) => ({
       latitude: Number(source?.latitude) || prev.latitude || DEFAULT_MAP_CENTER.latitude,
       longitude: Number(source?.longitude) || prev.longitude || DEFAULT_MAP_CENTER.longitude,
@@ -150,13 +151,14 @@ export default function AddressModal({ isOpen, onClose, onSave, initialData, t }
 
   const handleSave = () => {
     if (!formData.house.trim() || !formData.area.trim()) {
-      alert("Please enter House No and Area");
+      setLocationError("Please enter House No and Area.");
       return;
     }
     if (!formData.receiverName.trim() || !formData.receiverPhone.trim()) {
-      alert("Please enter Receiver Name and Phone Number");
+      setLocationError("Please enter Receiver Name and Phone Number.");
       return;
     }
+    setLocationError("");
     onSave(formData);
   };
 

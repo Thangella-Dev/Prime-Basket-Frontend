@@ -1,7 +1,8 @@
 // src/hooks/useSearch.js
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { database, hasFirebaseConfig } from "../firebase";
 import { ref, get } from "firebase/database";
+import { KENYA_ALL_PRODUCTS } from "../data/kenya_products";
 
 const ALL_CATS = [
   { value: "rice",               label: "Rice" },
@@ -28,35 +29,91 @@ const ALL_CATS = [
   { value: "bodyCare",           label: "Body Care" },
 ];
 
-// Build the full index once and cache it in module scope
-let cachedIndex = null;
+const normalize = (value) =>
+  String(value || "")
+    .toLowerCase()
+    .replace(/&/g, " and ")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+
+const categoryLabelMap = Object.fromEntries(ALL_CATS.map((cat) => [cat.value, cat.label]));
+
+const toIndexedProduct = (product, catValue, index) => ({
+  ...product,
+  _cat: product._cat || catValue,
+  _catLabel: product._catLabel || categoryLabelMap[product._cat || catValue] || catValue,
+  _index: product._index ?? index,
+  _uid: product._uid || `${product._cat || catValue}_${index}`,
+});
+
+const buildFallbackIndex = () => ({
+  products: KENYA_ALL_PRODUCTS.map((product, index) =>
+    toIndexedProduct(product, product._cat || "general", index)
+  ),
+  categories: ALL_CATS,
+});
+
+// Build the full index once and cache it in module scope.
+// Keep this after helper declarations so production bundles do not hit TDZ errors.
+let cachedIndex = buildFallbackIndex();
 let indexPromise = null;
+let liveIndexHydrated = false;
+
+const scoreProduct = (product, query) => {
+  const name = normalize(product.name);
+  const brand = normalize(product.brand);
+  const category = normalize(product._catLabel);
+  const badge = normalize(product.badge);
+
+  if (name.startsWith(query)) return 120;
+  if (brand.startsWith(query)) return 105;
+  if (name.includes(query)) return 92;
+  if (brand.includes(query)) return 78;
+  if (category.includes(query)) return 62;
+  if (badge.includes(query)) return 42;
+  return 0;
+};
 
 async function buildIndex() {
-  if (cachedIndex) return cachedIndex;
+  if (liveIndexHydrated) return cachedIndex;
   if (indexPromise) return indexPromise;
 
   if (!hasFirebaseConfig || !database) {
-    cachedIndex = { products: [], categories: ALL_CATS };
+    liveIndexHydrated = true;
     return cachedIndex;
   }
 
-  indexPromise = Promise.all(
+  indexPromise = Promise.allSettled(
     ALL_CATS.map((cat) =>
       get(ref(database, "categories/" + cat.value)).then((snap) => {
         const val = snap.val();
         if (!val) return [];
-        return Object.values(val).map((p, i) => ({
-          ...p,
-          _cat:   cat.value,
-          _catLabel: cat.label,
-          _index: i,
-          _uid:   `${cat.value}_${i}`,
-        }));
+        return Object.values(val).map((p, i) => toIndexedProduct(p, cat.value, i));
       })
     )
   ).then((results) => {
-    cachedIndex = { products: results.flat(), categories: ALL_CATS };
+    const liveProducts = results
+      .filter((result) => result.status === "fulfilled")
+      .flatMap((result) => result.value || []);
+
+    const mergedProducts = new Map(
+      buildFallbackIndex().products.map((product) => [product._uid, product])
+    );
+
+    liveProducts.forEach((product) => {
+      mergedProducts.set(product._uid, product);
+    });
+
+    cachedIndex = {
+      products: [...mergedProducts.values()],
+      categories: ALL_CATS,
+    };
+    indexPromise = null;
+    liveIndexHydrated = true;
+    return cachedIndex;
+  }).catch(() => {
+    indexPromise = null;
+    liveIndexHydrated = true;
     return cachedIndex;
   });
 
@@ -65,10 +122,10 @@ async function buildIndex() {
 
 // ── Main hook ────────────────────────────────────────────────────────────────
 export function useSearch() {
-  const [indexReady, setIndexReady] = useState(!!cachedIndex);
+  const [indexReady, setIndexReady] = useState(true);
 
   useEffect(() => {
-    if (!cachedIndex) {
+    if (!liveIndexHydrated) {
       buildIndex()
         .then(() => setIndexReady(true))
         .catch(() => setIndexReady(true));
@@ -80,25 +137,26 @@ export function useSearch() {
    * - categories: matching category objects  { value, label }
    * - products:   matching product objects   (with _cat, _uid, etc.)
    */
-  const search = (query) => {
+  const search = useCallback((query) => {
     if (!cachedIndex || !query || query.trim().length < 1) {
       return { categories: [], products: [] };
     }
 
-    const q = query.trim().toLowerCase();
+    const q = normalize(query);
 
     const categories = cachedIndex.categories.filter((c) =>
-      c.label.toLowerCase().includes(q)
+      normalize(c.label).includes(q) || normalize(c.value).includes(q)
     );
 
-    const products = cachedIndex.products.filter((p) => {
-      const name  = (p.name  || "").toLowerCase();
-      const brand = (p.brand || "").toLowerCase();
-      return name.includes(q) || brand.includes(q);
-    }).slice(0, 8); // cap to 8 product suggestions
+    const products = cachedIndex.products
+      .map((product) => ({ product, score: scoreProduct(product, q) }))
+      .filter((entry) => entry.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .map((entry) => entry.product)
+      .slice(0, 12);
 
     return { categories, products };
-  };
+  }, []);
 
   return { search, indexReady };
 }
