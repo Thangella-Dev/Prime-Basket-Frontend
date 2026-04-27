@@ -66,8 +66,13 @@ It is not yet a full live commerce platform by frontend code alone. Final produc
 - added structured SEO and geo-SEO support
 - improved deployment hardening and browser security headers
 - cleaned invalid font and passive event console issues
+- added resilient fallback catalog behavior so non-Swahili product views do not go blank when live Firebase data is missing or delayed on deploy
+- improved deployed route product recovery with fallback lookup support
+- improved location detection feedback so users can see which location was detected after clicking the location button
+- fixed mobile notification panel opening behavior in the header
 - added a visible branded startup loading screen
 - upgraded product, deals, and rail loading states with premium skeleton loaders
+- refined the premium startup loader with a smaller, sharper, more polished composition and motion treatment
 - refreshed key high-visibility icons across header, hero, chatbot, footer, and cart touchpoints
 - made the Prime Basket logo return the home page view to the top
 - replaced account, help, address, and cart browser-alert interruptions with inline product-style notices
@@ -154,6 +159,8 @@ The frontend already includes:
 - more production-friendly in-app feedback handling for common user actions
 - cleaner mobile header/navigation behavior
 - mobile category/product layouts that are much closer to app-style commerce UX
+- stronger deployed catalog resilience across language modes
+- clearer location and notification feedback behavior in the header
 
 ## Latest QA and Audit Pass
 

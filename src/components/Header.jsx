@@ -108,13 +108,16 @@ export default function Header({
   const [locationState, setLocationState] = useState(() => loadSavedLocation());
   const [locationLoading, setLocationLoading] = useState(false);
   const [locationError, setLocationError] = useState("");
+  const [locationNotice, setLocationNotice] = useState("");
   const [mobileLanguageOpen, setMobileLanguageOpen] = useState(false);
   const [expandedDrawerGroup, setExpandedDrawerGroup] = useState("fresh");
   const browseRef = useRef(null);
   const mobileBrowseRef = useRef(null);
   const notesRef = useRef(null);
+  const mobileNotesRef = useRef(null);
   const mobileLanguageRef = useRef(null);
   const brandTimerRef = useRef(null);
+  const locationNoticeTimerRef = useRef(null);
   const lastScrollYRef = useRef(0);
   const scrollAnchorRef = useRef(0);
   const scrollFrameRef = useRef(0);
@@ -189,14 +192,17 @@ export default function Header({
 
   useEffect(() => () => {
     if (brandTimerRef.current) clearTimeout(brandTimerRef.current);
+    if (locationNoticeTimerRef.current) clearTimeout(locationNoticeTimerRef.current);
   }, []);
 
   useEffect(() => {
     const handleClickOutside = (e) => {
       const clickedInsideDesktopBrowse = browseRef.current?.contains(e.target);
       const clickedInsideMobileBrowse = mobileBrowseRef.current?.contains(e.target);
+      const clickedInsideDesktopNotes = notesRef.current?.contains(e.target);
+      const clickedInsideMobileNotes = mobileNotesRef.current?.contains(e.target);
       if (!clickedInsideDesktopBrowse && !clickedInsideMobileBrowse) setDropdownOpen(false);
-      if (notesRef.current && !notesRef.current.contains(e.target)) setNotesOpen(false);
+      if (!clickedInsideDesktopNotes && !clickedInsideMobileNotes) setNotesOpen(false);
       if (mobileLanguageRef.current && !mobileLanguageRef.current.contains(e.target)) setMobileLanguageOpen(false);
     };
     document.addEventListener("click", handleClickOutside);
@@ -236,11 +242,24 @@ export default function Header({
 
   const handleDetectLocation = async (silent = false) => {
     setLocationLoading(true);
-    if (!silent) setLocationError("");
+    if (!silent) {
+      setLocationError("");
+      setLocationNotice("");
+    }
     try {
-      const location = await detectCurrentLocation();
+      const location = await detectCurrentLocation({ forceFresh: !silent });
       setLocationState(location);
       setLocationError("");
+      if (!silent) {
+        const detectedLabel = location?.fullAddress || location?.label || locationUi.detect;
+        setLocationNotice(
+          language === "ke"
+            ? `Eneo limetambuliwa: ${detectedLabel}`
+            : `Detected location: ${detectedLabel}`
+        );
+        if (locationNoticeTimerRef.current) clearTimeout(locationNoticeTimerRef.current);
+        locationNoticeTimerRef.current = setTimeout(() => setLocationNotice(""), 4200);
+      }
     } catch (error) {
       if (!silent) setLocationError(error.message || locationUi.autoError);
     } finally {
@@ -331,7 +350,7 @@ export default function Header({
               <div className="mobile-drawer-topline">
                 <div className="mobile-drawer-topcopy">
                   <span className="mobile-drawer-kicker">{language === "ke" ? "Mipangilio" : "Quick settings"}</span>
-                  <h3>{language === "ke" ? "Badili mwonekano wa programu" : "Adjust the app appearance"}</h3>
+                  <h3>{language === "ke" ? "Badili mwonekano wa programu" : ""}</h3>
                 </div>
               </div>
               <button type="button" className="mobile-drawer-close" onClick={() => setDrawerOpen(false)}>
@@ -362,7 +381,7 @@ export default function Header({
             <div className="mobile-drawer-section">
               <div className="mobile-section-head">
                 <span>{language === "ke" ? "Mwonekano" : "Appearance"}</span>
-                <small>{language === "ke" ? "Badili mandhari ya programu kutoka hapa." : "Keep the drawer focused and switch theme from here."}</small>
+                <small>{language === "ke" ? "" : ""}</small>
               </div>
               <div className="mobile-utility-stack">
                 <div className="mobile-theme-setting">
@@ -626,7 +645,7 @@ export default function Header({
           >
             <i className={`fas ${locationLoading ? "fa-spinner fa-spin" : "fa-location-crosshairs"}`}></i>
           </button>
-          <div className="mobile-header-notes-wrap">
+          <div className="mobile-header-notes-wrap" ref={mobileNotesRef}>
             <button
               type="button"
               className="mobile-header-icon-btn"
@@ -778,8 +797,10 @@ export default function Header({
         </div>
       </div>
 
-      {locationError && !drawerOpen && (
-        <div className="nav-location-hint">{locationError}</div>
+      {(locationError || locationNotice) && !drawerOpen && (
+        <div className={`nav-location-hint${locationNotice ? " success" : ""}`}>
+          {locationError || locationNotice}
+        </div>
       )}
       </header>
       {drawerLayer}

@@ -80,6 +80,9 @@ The application frontend is now in a much stronger real-world state for:
 - loading-state polish and premium perceived quality
 - inline product-style feedback instead of browser alert interruptions in key user flows
 - stronger mobile navigation, category browsing balance, and language-linked checkout currency behavior
+- better deployed catalog resilience outside the Swahili flow
+- clearer header feedback for detected location and notification access
+- a tighter and more premium first-load experience
 
 ## Important Honest Note
 

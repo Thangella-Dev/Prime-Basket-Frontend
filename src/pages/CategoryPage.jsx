@@ -4,6 +4,7 @@ import { database, hasFirebaseConfig } from "../firebase";
 import { ref, get } from "firebase/database";
 import { useT } from "../i18n/translations";
 import { KENYA_ALL_PRODUCTS } from "../data/kenya_products";
+import { getFallbackCategoryProducts } from "../data/catalogFallback";
 
 const CATEGORIES_DATA = [
   { value: "rice", icon: "fa-seedling", key: "rice" },
@@ -166,28 +167,56 @@ export default function CategoryPage({
     }
 
     if (!hasFirebaseConfig || !database) {
-      setProducts([]);
+      const fallbackProducts = getFallbackCategoryProducts(category).map((product) => ({
+        ...product,
+        _price: parsePrice(product.price),
+        _oldPrice: parsePrice(product.oldPrice),
+        _discount: calcDiscount(product.price, product.oldPrice),
+      }));
+      setProducts(fallbackProducts);
       setLoading(false);
       return;
     }
 
-    get(ref(database, "categories/" + category)).then((snap) => {
-      const data = snap.val();
-      setProducts(
-        data
+    get(ref(database, "categories/" + category))
+      .then((snap) => {
+        const data = snap.val();
+        const liveProducts = data
           ? Object.values(data).map((p, i) => ({
-            ...p,
-            _cat: category,
-            _index: i,
-            _uid: `${category}_${i}`,
-            _price: parsePrice(p.price),
-            _oldPrice: parsePrice(p.oldPrice),
-            _discount: calcDiscount(p.price, p.oldPrice),
-          }))
-          : []
-      );
-      setLoading(false);
-    });
+              ...p,
+              _cat: category,
+              _index: i,
+              _uid: `${category}_${i}`,
+              _price: parsePrice(p.price),
+              _oldPrice: parsePrice(p.oldPrice),
+              _discount: calcDiscount(p.price, p.oldPrice),
+            }))
+          : [];
+
+        if (liveProducts.length > 0) {
+          setProducts(liveProducts);
+        } else {
+          const fallbackProducts = getFallbackCategoryProducts(category).map((product) => ({
+            ...product,
+            _price: parsePrice(product.price),
+            _oldPrice: parsePrice(product.oldPrice),
+            _discount: calcDiscount(product.price, product.oldPrice),
+          }));
+          setProducts(fallbackProducts);
+        }
+        setLoading(false);
+      })
+      .catch((error) => {
+        console.error("Category fetch failed, using fallback catalog:", error);
+        const fallbackProducts = getFallbackCategoryProducts(category).map((product) => ({
+          ...product,
+          _price: parsePrice(product.price),
+          _oldPrice: parsePrice(product.oldPrice),
+          _discount: calcDiscount(product.price, product.oldPrice),
+        }));
+        setProducts(fallbackProducts);
+        setLoading(false);
+      });
   }, [category, language]);
 
   useEffect(() => {

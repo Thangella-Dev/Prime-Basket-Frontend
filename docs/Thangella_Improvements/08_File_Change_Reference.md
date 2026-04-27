@@ -36,6 +36,8 @@ What changed:
 - background interaction locking while drawer is open
 - console-related font cleanup
 - logo-to-top scroll return behavior
+- clearer detected-location feedback after manual location detection
+- fixed mobile notifications panel opening and layering behavior
 
 ## Homepage Hero and Curated Shelves
 
@@ -70,17 +72,24 @@ What changed:
 - premium skeleton loading system
 - responsive loader styling
 - dark-mode loader support
+- smaller and more premium loader composition with progress-style motion
 
 ## Category and Product Browsing
 
 - `src/pages/CategoryPage.jsx`
 - `src/pages/ProductDetailPage.jsx`
+- `src/data/catalogFallback.js`
+- `src/components/Products.jsx`
+- `src/pages/HomePage.jsx`
+- `src/App.jsx`
 
 What changed:
 
 - dark-mode category fixes
 - better share support
 - route-aware SEO compatibility
+- fallback catalog protection for deployed non-Swahili browsing flows
+- safer category/home/product route recovery when live Firebase data is empty or unavailable
 
 ## Address and Account Flows
 

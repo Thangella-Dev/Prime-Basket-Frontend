@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import { database } from "../firebase";
+import { database, hasFirebaseConfig } from "../firebase";
 import { ref, get } from "firebase/database";
 import { useT } from "../i18n/translations";
+import { getFallbackCategoryProducts } from "../data/catalogFallback";
 
 const CATEGORY_LABELS = {
   rice: "Rice",
@@ -68,24 +69,36 @@ function Products({ category, onAddCart, language = "en" }) {
     setLoading(true);
     setProducts([]);
 
+    if (!hasFirebaseConfig || !database) {
+      setProducts(getFallbackCategoryProducts(category));
+      setLoading(false);
+      return;
+    }
+
     const productsRef = ref(database, "categories/" + category);
 
-    get(productsRef).then((snapshot) => {
-      const data = snapshot.val();
-      if (data) {
-        let list = Object.values(data);
-        if (language === "ke") {
-          list = list.filter((p) => {
-            const n = (p.name || "").toLowerCase();
-            return t.products && Object.keys(t.products).some((k) => n.includes(k.toLowerCase()));
-          });
+    get(productsRef)
+      .then((snapshot) => {
+        const data = snapshot.val();
+        if (data) {
+          let list = Object.values(data);
+          if (language === "ke") {
+            list = list.filter((p) => {
+              const n = (p.name || "").toLowerCase();
+              return t.products && Object.keys(t.products).some((k) => n.includes(k.toLowerCase()));
+            });
+          }
+          setProducts(list);
+        } else {
+          setProducts(getFallbackCategoryProducts(category));
         }
-        setProducts(list);
-      } else {
-        setProducts([]);
-      }
-      setLoading(false);
-    });
+        setLoading(false);
+      })
+      .catch((error) => {
+        console.error("Products fetch failed, using fallback catalog:", error);
+        setProducts(getFallbackCategoryProducts(category));
+        setLoading(false);
+      });
   }, [category, language, t.products]);
 
   if (!category) return null;

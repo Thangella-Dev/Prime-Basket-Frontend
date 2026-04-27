@@ -88,10 +88,15 @@ export async function reverseGeocode(latitude, longitude) {
   }
 }
 
-export function detectCurrentLocation() {
+export function detectCurrentLocation(options = {}) {
   return new Promise((resolve, reject) => {
     if (typeof window === "undefined" || typeof navigator === "undefined" || !navigator.geolocation) {
       reject(new Error("Geolocation is not supported on this device."));
+      return;
+    }
+
+    if (typeof window !== "undefined" && !window.isSecureContext) {
+      reject(new Error("Location works only on a secure HTTPS site."));
       return;
     }
 
@@ -112,7 +117,7 @@ export function detectCurrentLocation() {
       {
         enableHighAccuracy: true,
         timeout: 12000,
-        maximumAge: 120000,
+        maximumAge: options.forceFresh ? 0 : 120000,
       }
     );
   });

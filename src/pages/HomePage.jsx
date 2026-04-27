@@ -3,6 +3,7 @@ import { database, hasFirebaseConfig } from "../firebase";
 import { ref, get } from "firebase/database";
 import { useT } from "../i18n/translations";
 import { KENYA_ALL_PRODUCTS, KENYA_DEALS, KENYA_SECTIONS } from "../data/kenya_products";
+import { getFallbackCategoryProducts } from "../data/catalogFallback";
 import { safeSessionGet, safeSessionRemove, safeSessionSet } from "../utils/safeStorage";
 import HeroSlider from "../components/HeroSlider";
 
@@ -80,6 +81,23 @@ const fetchWithCache = async (cat) => {
 };
 
 const shuffle = (arr) => [...arr].sort(() => Math.random() - 0.5);
+
+const buildFallbackHomeSections = () => {
+  const topSelling = getFallbackCategoryProducts(MULTICOL_CATS.topSelling).slice(0, 6);
+  const trending = getFallbackCategoryProducts(MULTICOL_CATS.trending).slice(0, 6);
+  const recentlyAdded = getFallbackCategoryProducts(MULTICOL_CATS.recentlyAdded).slice(0, 6);
+  const topRated = getFallbackCategoryProducts(MULTICOL_CATS.topRated).slice(0, 6);
+  const allPopular = ALL_CATS.flatMap((category) => getFallbackCategoryProducts(category));
+  const allDeals = DEAL_CATS.flatMap((category) =>
+    getFallbackCategoryProducts(category).filter((product) => product.oldPrice)
+  );
+
+  return {
+    popular15: shuffle(allPopular).slice(0, 15),
+    deals: shuffle(allDeals).slice(0, 4),
+    multiCols: { topSelling, trending, recentlyAdded, topRated },
+  };
+};
 
 export default function HomePage({
   onAddCart,
@@ -190,10 +208,11 @@ export default function HomePage({
     }
 
     if (!hasFirebaseConfig || !database) {
+      const fallbackSections = buildFallbackHomeSections();
       if (!cancelled) {
-        setPopular15([]);
-        setDeals([]);
-        setMultiCols({ topSelling: [], trending: [], recentlyAdded: [], topRated: [] });
+        setPopular15(fallbackSections.popular15);
+        setDeals(fallbackSections.deals);
+        setMultiCols(fallbackSections.multiCols);
         setLoading(false);
       }
       return () => {
@@ -226,7 +245,13 @@ export default function HomePage({
         }
       } catch (err) {
         console.error("HomePage fetch error:", err);
-        if (!cancelled) setLoading(false);
+        if (!cancelled) {
+          const fallbackSections = buildFallbackHomeSections();
+          setPopular15(fallbackSections.popular15);
+          setDeals(fallbackSections.deals);
+          setMultiCols(fallbackSections.multiCols);
+          setLoading(false);
+        }
       }
     };
 

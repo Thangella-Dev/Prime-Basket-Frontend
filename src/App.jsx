@@ -8,6 +8,7 @@ import HomePage from "./pages/HomePage";
 import { database, hasFirebaseConfig } from "./firebase";
 import { ref, get } from "firebase/database";
 import { KENYA_ALL_PRODUCTS } from "./data/kenya_products";
+import { getFallbackProductByUid } from "./data/catalogFallback";
 import { translations } from "./i18n/translations";
 import { safeLocalGet, safeLocalRemove, safeLocalSet } from "./utils/safeStorage";
 import { applySeo, buildAppPath, buildHistoryState, parseLocationToState } from "./utils/appSeo";
@@ -153,16 +154,16 @@ export default function App() {
       (uid.includes("_") ? uid.slice(0, uid.lastIndexOf("_")) : null);
 
     if (!resolvedCategory || !hasFirebaseConfig || !database) {
-      return null;
+      return getFallbackProductByUid(resolvedCategory, uid);
     }
 
     try {
       const snapshot = await get(ref(database, `categories/${resolvedCategory}`));
       const products = mapFirebaseProducts(resolvedCategory, snapshot.val());
-      return products.find((product) => product._uid === uid) || null;
+      return products.find((product) => product._uid === uid) || getFallbackProductByUid(resolvedCategory, uid);
     } catch (error) {
       console.error("Route product lookup failed:", error);
-      return null;
+      return getFallbackProductByUid(resolvedCategory, uid);
     }
   }, [language]);
 

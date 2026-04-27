@@ -8,13 +8,23 @@ export default function PremiumPageLoader({ fullScreen = false }) {
     >
       <div className="premium-loader-shell">
         <div className="premium-loader-brand">
-          <div className="premium-loader-mark">
-            <img src="assets/logo watermark 3.png" alt="Prime Basket" />
+          <div className="premium-loader-topline">
+            <div className="premium-loader-mark">
+              <img src="assets/logo watermark 3.png" alt="Prime Basket" />
+            </div>
+            <div className="premium-loader-copy">
+              <span className="premium-loader-kicker">Prime Basket</span>
+              <strong>Fresh picks are on the way</strong>
+              <p>Curating products, syncing your basket, and preparing a smoother storefront.</p>
+            </div>
           </div>
-          <div className="premium-loader-copy">
-            <span className="premium-loader-kicker">Prime Basket</span>
-            <strong>Loading your grocery experience</strong>
-            <p>Preparing curated deals, essentials, and the latest basket-ready picks.</p>
+          <div className="premium-loader-progress">
+            <span className="premium-loader-progress-bar"></span>
+          </div>
+          <div className="premium-loader-metrics" aria-hidden="true">
+            <span>catalog</span>
+            <span>offers</span>
+            <span>delivery</span>
           </div>
         </div>
 
