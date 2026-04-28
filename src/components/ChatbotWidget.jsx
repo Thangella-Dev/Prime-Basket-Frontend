@@ -68,10 +68,19 @@ export default function ChatbotWidget({
   }, []);
 
   useEffect(() => {
-    if (!isHome || drawerOpen) {
+    if (drawerOpen) {
       setOpen(false);
     }
-  }, [drawerOpen, isHome]);
+  }, [drawerOpen]);
+
+  useEffect(() => {
+    const handleOpenChatbot = () => {
+      setOpen(true);
+    };
+
+    window.addEventListener("open-chatbot", handleOpenChatbot);
+    return () => window.removeEventListener("open-chatbot", handleOpenChatbot);
+  }, []);
 
   const showChatLauncher = useMemo(
     () => isHome && !open && !isUserScrolling && !nearFooter && !drawerOpen,
@@ -329,7 +338,7 @@ export default function ChatbotWidget({
         )}
       </div>
 
-      {isHome && open && (
+      {open && (
         <div className="prime-chat-panel">
           <ChatbotPage
             onGoCart={onGoCart}

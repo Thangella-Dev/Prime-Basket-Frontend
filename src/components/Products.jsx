@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { database, hasFirebaseConfig } from "../firebase";
 import { ref, get } from "firebase/database";
 import { useT } from "../i18n/translations";
-import { getFallbackCategoryProducts } from "../data/catalogFallback";
+import { mergeCategoryProducts } from "../data/catalogFallback";
 
 const CATEGORY_LABELS = {
   rice: "Rice",
@@ -70,7 +70,7 @@ function Products({ category, onAddCart, language = "en" }) {
     setProducts([]);
 
     if (!hasFirebaseConfig || !database) {
-      setProducts(getFallbackCategoryProducts(category));
+      setProducts(mergeCategoryProducts(category));
       setLoading(false);
       return;
     }
@@ -80,23 +80,19 @@ function Products({ category, onAddCart, language = "en" }) {
     get(productsRef)
       .then((snapshot) => {
         const data = snapshot.val();
-        if (data) {
-          let list = Object.values(data);
-          if (language === "ke") {
-            list = list.filter((p) => {
-              const n = (p.name || "").toLowerCase();
-              return t.products && Object.keys(t.products).some((k) => n.includes(k.toLowerCase()));
-            });
-          }
-          setProducts(list);
-        } else {
-          setProducts(getFallbackCategoryProducts(category));
+        let list = mergeCategoryProducts(category, data ? Object.values(data) : []);
+        if (language === "ke") {
+          list = list.filter((p) => {
+            const n = (p.name || "").toLowerCase();
+            return t.products && Object.keys(t.products).some((k) => n.includes(k.toLowerCase()));
+          });
         }
+        setProducts(list);
         setLoading(false);
       })
       .catch((error) => {
         console.error("Products fetch failed, using fallback catalog:", error);
-        setProducts(getFallbackCategoryProducts(category));
+        setProducts(mergeCategoryProducts(category));
         setLoading(false);
       });
   }, [category, language, t.products]);

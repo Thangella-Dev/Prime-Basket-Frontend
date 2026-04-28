@@ -4,7 +4,7 @@ import { database, hasFirebaseConfig } from "../firebase";
 import { ref, get } from "firebase/database";
 import { useT } from "../i18n/translations";
 import { KENYA_ALL_PRODUCTS } from "../data/kenya_products";
-import { getFallbackCategoryProducts } from "../data/catalogFallback";
+import { mergeCategoryProducts } from "../data/catalogFallback";
 
 const CATEGORIES_DATA = [
   { value: "rice", icon: "fa-seedling", key: "rice" },
@@ -167,7 +167,7 @@ export default function CategoryPage({
     }
 
     if (!hasFirebaseConfig || !database) {
-      const fallbackProducts = getFallbackCategoryProducts(category).map((product) => ({
+      const fallbackProducts = mergeCategoryProducts(category).map((product) => ({
         ...product,
         _price: parsePrice(product.price),
         _oldPrice: parsePrice(product.oldPrice),
@@ -181,34 +181,29 @@ export default function CategoryPage({
     get(ref(database, "categories/" + category))
       .then((snap) => {
         const data = snap.val();
-        const liveProducts = data
+        const mergedProducts = mergeCategoryProducts(
+          category,
+          data
           ? Object.values(data).map((p, i) => ({
               ...p,
               _cat: category,
               _index: i,
               _uid: `${category}_${i}`,
-              _price: parsePrice(p.price),
-              _oldPrice: parsePrice(p.oldPrice),
-              _discount: calcDiscount(p.price, p.oldPrice),
             }))
-          : [];
+          : []
+        ).map((product) => ({
+          ...product,
+          _price: parsePrice(product.price),
+          _oldPrice: parsePrice(product.oldPrice),
+          _discount: calcDiscount(product.price, product.oldPrice),
+        }));
 
-        if (liveProducts.length > 0) {
-          setProducts(liveProducts);
-        } else {
-          const fallbackProducts = getFallbackCategoryProducts(category).map((product) => ({
-            ...product,
-            _price: parsePrice(product.price),
-            _oldPrice: parsePrice(product.oldPrice),
-            _discount: calcDiscount(product.price, product.oldPrice),
-          }));
-          setProducts(fallbackProducts);
-        }
+        setProducts(mergedProducts);
         setLoading(false);
       })
       .catch((error) => {
         console.error("Category fetch failed, using fallback catalog:", error);
-        const fallbackProducts = getFallbackCategoryProducts(category).map((product) => ({
+        const fallbackProducts = mergeCategoryProducts(category).map((product) => ({
           ...product,
           _price: parsePrice(product.price),
           _oldPrice: parsePrice(product.oldPrice),
@@ -550,22 +545,22 @@ export default function CategoryPage({
           }
           .cat-mobile-shell{
             display:grid;
-            gap:12px;
-            margin-bottom:18px;
+            gap:10px;
+            margin-bottom:12px;
           }
           .cat-page-wrap{
-            gap:16px !important;
+            gap:10px !important;
           }
           .cat-mobile-topbar{
             display:grid;
             grid-template-columns:auto minmax(0,1fr);
-            gap:10px;
+            gap:8px;
             align-items:center;
           }
           .cat-mobile-round-btn{
-            width:48px;
-            height:48px;
-            border-radius:18px;
+            width:40px;
+            height:40px;
+            border-radius:15px;
             border:1px solid rgba(255,255,255,0.1);
             background:linear-gradient(180deg, #2a2d35 0%, #242730 100%);
             color:#f8fbff;
@@ -577,16 +572,16 @@ export default function CategoryPage({
           }
           .cat-mobile-title-pill{
             min-width:0;
-            border-radius:22px;
+            border-radius:18px;
             border:1px solid rgba(255,255,255,0.1);
             background:linear-gradient(180deg, #31343c 0%, #292c34 100%);
             color:#f8fbff;
-            padding:10px 16px;
+            padding:8px 14px;
             box-shadow:0 14px 28px rgba(0,0,0,0.16);
           }
           .cat-mobile-title-main{
             font-family:"Outfit","Quicksand",sans-serif;
-            font-size:1rem;
+            font-size:0.92rem;
             font-weight:800;
             line-height:1.15;
             white-space:nowrap;
@@ -594,8 +589,8 @@ export default function CategoryPage({
             text-overflow:ellipsis;
           }
           .cat-mobile-title-sub{
-            margin-top:4px;
-            font-size:0.78rem;
+            margin-top:3px;
+            font-size:0.72rem;
             color:#a9d6dd;
             white-space:nowrap;
             overflow:hidden;
@@ -685,23 +680,23 @@ export default function CategoryPage({
           .cat-mobile-chip-row{
             display:grid;
             grid-template-columns:repeat(2,minmax(0,1fr));
-            gap:10px;
+            gap:8px;
           }
           .cat-mobile-chip{
-            min-height:48px;
-            border-radius:18px;
+            min-height:42px;
+            border-radius:15px;
             border:1px solid rgba(255,255,255,0.1);
             background:linear-gradient(180deg, #2d3038 0%, #242730 100%);
             color:#f8fbff;
             font-family:inherit;
-            font-size:0.92rem;
+            font-size:0.84rem;
             font-weight:700;
             cursor:pointer;
             display:inline-flex;
             align-items:center;
             justify-content:center;
-            gap:8px;
-            padding:0 12px;
+            gap:7px;
+            padding:0 10px;
             white-space:nowrap;
             box-shadow:0 12px 24px rgba(0,0,0,0.14);
           }
@@ -798,16 +793,16 @@ export default function CategoryPage({
             background:linear-gradient(180deg, #fbfcff 0%, #f3f7fd 100%) !important;
           }
           .cat-page-wrap{
-            grid-template-columns:74px minmax(0,1fr) !important;
-            gap:10px !important;
+            grid-template-columns:60px minmax(0,1fr) !important;
+            gap:8px !important;
             align-items:start !important;
-            height:calc(100vh - 210px) !important;
+            height:calc(100vh - 176px) !important;
             overflow:hidden !important;
           }
           .cat-left-col{
             display:block !important;
             position:sticky !important;
-            top:154px !important;
+            top:126px !important;
             align-self:start !important;
             max-height:100% !important;
             overflow-y:auto !important;
@@ -833,39 +828,39 @@ export default function CategoryPage({
             flex-direction:column !important;
             align-items:center !important;
             justify-content:flex-start !important;
-            gap:6px !important;
-            padding:6px 1px !important;
-            margin-bottom:4px !important;
+            gap:4px !important;
+            padding:4px 1px !important;
+            margin-bottom:2px !important;
             border:none !important;
             background:transparent !important;
             color:#64748b !important;
             text-align:center !important;
-            border-radius:16px !important;
+            border-radius:14px !important;
             position:relative !important;
           }
           .cat-item-l{
             display:flex !important;
             flex-direction:column !important;
             align-items:center !important;
-            gap:6px !important;
+            gap:4px !important;
           }
           .cat-item .cicon{
-            width:46px !important;
-            height:46px !important;
+            width:38px !important;
+            height:38px !important;
             border-radius:50% !important;
             background:linear-gradient(180deg, #ffffff 0%, #eef5ff 100%) !important;
             border:1px solid rgba(29,91,160,0.1) !important;
             box-shadow:0 8px 14px rgba(15,23,42,0.06) !important;
             color:#1d5ba0 !important;
-            font-size:0.8rem !important;
+            font-size:0.72rem !important;
           }
           .cat-item > i{
             display:none !important;
           }
           .cat-item .cat-item-l{
-            font-size:0.62rem !important;
+            font-size:0.54rem !important;
             font-weight:700 !important;
-            line-height:1.16 !important;
+            line-height:1.12 !important;
           }
           .cat-item[data-active="true"]{
             color:#1d5ba0 !important;
@@ -873,10 +868,10 @@ export default function CategoryPage({
           .cat-item[data-active="true"]::after{
             content:"";
             position:absolute;
-            top:6px;
-            right:-4px;
-            width:4px;
-            height:66%;
+            top:4px;
+            right:-3px;
+            width:3px;
+            height:64%;
             border-radius:999px;
             background:linear-gradient(180deg, #1d5ba0 0%, #2f74c6 100%);
           }
@@ -932,12 +927,12 @@ export default function CategoryPage({
           }
           .cat-mobile-products .cat-mobile-banner{
             display:grid !important;
-            grid-template-columns:minmax(0,1fr) 112px;
-            gap:12px;
+            grid-template-columns:minmax(0,1fr) 90px;
+            gap:10px;
             align-items:center;
-            padding:16px 14px;
-            margin-bottom:16px;
-            border-radius:24px;
+            padding:12px 12px;
+            margin-bottom:12px;
+            border-radius:20px;
             border:1px solid rgba(29,91,160,0.12);
             background:
               radial-gradient(circle at top left, rgba(255,204,115,0.18), transparent 24%),
@@ -949,24 +944,24 @@ export default function CategoryPage({
             margin:0;
             color:#1d5ba0;
             font-family:"Outfit","Quicksand",sans-serif;
-            font-size:1.32rem;
-            line-height:1.02;
+            font-size:1.08rem;
+            line-height:1.04;
             letter-spacing:-0.03em;
           }
           .cat-mobile-banner-copy p{
-            margin:8px 0 0;
+            margin:6px 0 0;
             color:#64748b;
-            font-size:0.82rem;
-            line-height:1.42;
+            font-size:0.74rem;
+            line-height:1.35;
           }
           .cat-mobile-banner-art{
-            height:112px;
-            border-radius:22px;
+            height:90px;
+            border-radius:18px;
             background:linear-gradient(180deg, rgba(255,255,255,0.84), rgba(236,244,255,0.98));
             display:flex;
             align-items:center;
             justify-content:center;
-            padding:12px;
+            padding:10px;
           }
           .cat-mobile-banner-art img{
             max-width:100%;
@@ -977,9 +972,37 @@ export default function CategoryPage({
             background:linear-gradient(180deg, #ffffff 0%, #f8fbff 100%) !important;
             border:1px solid rgba(29,91,160,0.1) !important;
             box-shadow:0 18px 28px rgba(15,23,42,0.08) !important;
+            border-radius:20px !important;
+            padding:12px !important;
           }
           .cat-mobile-products .pimg{
             background:linear-gradient(180deg, #f8fbff 0%, #eef5ff 100%) !important;
+            height:110px !important;
+            margin-bottom:10px !important;
+            border-radius:16px !important;
+          }
+          .cat-mobile-products .pimg img{
+            max-height:90px !important;
+          }
+          .cat-mobile-products .pbrand{
+            font-size:0.62rem !important;
+            margin-bottom:4px !important;
+          }
+          .cat-mobile-products .pname{
+            font-size:0.9rem !important;
+            line-height:1.28 !important;
+            min-height:2.35em !important;
+            margin-bottom:6px !important;
+          }
+          .cat-mobile-products .pstars{
+            font-size:0.76rem !important;
+            margin-bottom:6px !important;
+          }
+          .cat-mobile-products .pnew{
+            font-size:1rem !important;
+          }
+          .cat-mobile-products .pold{
+            font-size:0.76rem !important;
           }
           .cat-mobile-products .pbrand,
           .cat-mobile-products .pold,

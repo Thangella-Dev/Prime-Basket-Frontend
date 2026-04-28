@@ -4,17 +4,34 @@ function normalizeCategory(category) {
   return String(category || "").trim().toLowerCase();
 }
 
+function withCatalogMeta(product, category, index) {
+  return {
+    ...product,
+    _cat: product._cat || category,
+    _index: product._index ?? index,
+    _uid: product._uid || `${product._cat || category}_${product._index ?? index}`,
+  };
+}
+
 export function getFallbackCategoryProducts(category) {
   const targetCategory = normalizeCategory(category);
 
   return KENYA_ALL_PRODUCTS.filter((product) => {
     return normalizeCategory(product._cat) === targetCategory;
-  }).map((product, index) => ({
-    ...product,
-    _cat: product._cat || category,
-    _index: product._index ?? index,
-    _uid: product._uid || `${product._cat || category}_${product._index ?? index}`,
-  }));
+  }).map((product, index) => withCatalogMeta(product, category, index));
+}
+
+export function mergeCategoryProducts(category, liveProducts = []) {
+  const merged = new Map(
+    getFallbackCategoryProducts(category).map((product) => [product._uid, product])
+  );
+
+  liveProducts.forEach((product, index) => {
+    const normalizedProduct = withCatalogMeta(product, category, index);
+    merged.set(normalizedProduct._uid, normalizedProduct);
+  });
+
+  return [...merged.values()];
 }
 
 export function getFallbackProductByUid(category, uid) {

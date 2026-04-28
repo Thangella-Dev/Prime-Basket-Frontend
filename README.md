@@ -81,6 +81,11 @@ It is not yet a full live commerce platform by frontend code alone. Final produc
 - tightened mobile category rail width so product cards have better usable space
 - fixed checkout/payment currency display to follow active language
 - reduced oversized home hero and promo sections for better first-screen balance
+- upgraded the mobile header and lower browse/action bar with a more premium glass-style treatment
+- reduced the mobile hero/slideshow footprint further and fixed one-slide-at-a-time behavior on phones
+- compressed mobile checkout cards, product rows, and sticky proceed CTA for better usable product space
+- moved chatbot auto-visibility to home only and added manual PrimeBot access through the mobile side menu
+- removed stale currency helper runtime crashes that could break some cart/checkout routes
 
 ## Local Development
 
@@ -161,6 +166,9 @@ The frontend already includes:
 - mobile category/product layouts that are much closer to app-style commerce UX
 - stronger deployed catalog resilience across language modes
 - clearer location and notification feedback behavior in the header
+- tighter mobile-first checkout, hero, and category density
+- more premium glassmorphism styling across key mobile navigation surfaces
+- home-only chatbot launcher with manual drawer access on other sections
 
 ## Latest QA and Audit Pass
 

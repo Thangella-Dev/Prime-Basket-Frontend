@@ -38,6 +38,8 @@ What changed:
 - logo-to-top scroll return behavior
 - clearer detected-location feedback after manual location detection
 - fixed mobile notifications panel opening and layering behavior
+- premium glass-style mobile header and lower browse/action bar refinements
+- manual PrimeBot access from the side menu while keeping the floating launcher home-only
 
 ## Homepage Hero and Curated Shelves
 
@@ -55,6 +57,8 @@ What changed:
 - wheel-event warning cleanup for curated rails
 - premium skeleton loaders for homepage products, deals, and rails
 - premium icon refresh for key product interaction actions
+- smaller mobile slideshow footprint with cleaner rounded framing
+- fixed mobile one-slide-at-a-time hero movement behavior
 
 ## Loading Experience and Premium Perceived Quality
 
@@ -104,6 +108,7 @@ What changed:
 - coordinate input support
 - action button visibility improvements
 - inline account/cart/address/support notices replacing browser alert popups
+- compressed mobile checkout cards and sticky checkout CTA for better screen usage
 
 ## AI Chat and Persistence
 
@@ -164,3 +169,4 @@ What changed:
 - latest audit summary
 - latest verification notes
 - latest UX/stability cleanup references
+- latest mobile header, chatbot access, hero sizing, checkout density, and runtime currency-fix references

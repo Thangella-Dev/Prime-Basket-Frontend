@@ -82,6 +82,7 @@ export default function HeroSlider({ language = "en" }) {
   return (
     <div
       className="slider"
+      style={{ "--active-slide": current }}
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >

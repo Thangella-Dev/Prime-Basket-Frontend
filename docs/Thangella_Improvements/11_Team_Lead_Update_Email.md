@@ -24,6 +24,7 @@ The major work completed includes:
 - improved the address flow with map support, coordinate-based entry, and safer mobile layout behavior
 - improved location detection UX so users can now see which location was detected after clicking the location button
 - fixed the mobile notifications panel opening behavior in the header
+- moved the floating chatbot visibility to home only and added manual PrimeBot access from the side menu for other sections
 - restricted footer visibility appropriately and improved footer-linked navigation behavior
 - added route-aware SEO, geo-SEO, metadata, structured data, sitemap, robots, manifest, and security text support
 - hardened frontend production behavior around env usage, AI integration expectations, and deployment headers
@@ -34,6 +35,10 @@ The major work completed includes:
 - refined the startup loading experience further into a smaller and more premium loader with cleaner motion and visual hierarchy
 - refreshed several key visible icons to improve overall perceived quality
 - improved language-linked currency behavior and other mobile commerce presentation details
+- tightened the mobile slideshow footprint and corrected the one-slide-at-a-time mobile hero behavior
+- reduced oversized mobile category, checkout, and sticky checkout CTA surfaces so product space is used more effectively
+- upgraded the mobile header and lower browse/action bar with a more premium blue glass-style treatment
+- removed stale currency-helper runtime issues that could break cart/checkout page loading
 - updated documentation and handoff files so the latest code changes are clearly represented
 
 From a frontend perspective, the application is now in a much stronger state for:

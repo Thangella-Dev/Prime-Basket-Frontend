@@ -5,6 +5,7 @@ import { useT } from "../i18n/translations";
 import AddressModal from "../components/AddressModal";
 import { safeLocalGet, safeLocalSet } from "../utils/safeStorage";
 import { KENYA_ALL_PRODUCTS } from "../data/kenya_products";
+import { formatCurrencyAmount, formatCurrencyDisplay, getCurrencyPrefix, parseCurrencyNumber } from "../utils/currency";
 
 function loadAddresses() {
   try {
@@ -16,16 +17,12 @@ function loadAddresses() {
 }
 
 function parsePrice(value) {
-  return parseFloat(String(value || "").replace(/[^0-9.]/g, "")) || 0;
-}
-
-function getCurrencySymbol(value) {
-  const match = String(value || "").match(/[₹$€£]/);
-  return match ? match[0] : "₹";
+  return parseCurrencyNumber(value);
 }
 
 function formatAmount(amount, currency) {
-  return `${currency}${amount.toFixed(2)}`;
+  const language = currency === "KES " ? "ke" : "en";
+  return formatCurrencyAmount(amount, language);
 }
 
 export default function CartPage({
@@ -83,7 +80,7 @@ export default function CartPage({
   const delivery = subtotal > 99 ? 0 : subtotal === 0 ? 0 : 49;
   const total = subtotal + delivery;
   const itemCount = cart.reduce((sum, item) => sum + item.quantity, 0);
-  const currency = language === "ke" ? "KES " : "₹";
+  const currency = getCurrencyPrefix(language);
 
   const [addresses, setAddresses] = useState(loadAddresses);
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -869,14 +866,14 @@ export default function CartPage({
 
         @media (max-width: 768px) {
           .cart-page {
-            padding-bottom: 132px;
+            padding-bottom: 108px;
           }
           .cart-crumb {
             display: none;
           }
           .cart-wrap {
-            margin-top: 14px;
-            gap: 18px;
+            margin-top: 10px;
+            gap: 14px;
           }
           .cart-mobile-head {
             display: flex;
@@ -937,33 +934,114 @@ export default function CartPage({
           .cart-list-head,
           .cart-address-head,
           .cart-summary-head {
-            padding: 18px 18px 14px;
+            padding: 12px 12px 8px;
           }
           .cart-special-rail,
           .cart-rec-grid {
-            padding-left: 18px;
-            padding-right: 18px;
+            padding-left: 12px;
+            padding-right: 12px;
           }
           .cart-delivery-card,
           .cart-item-row {
-            padding-left: 18px;
-            padding-right: 18px;
+            padding-left: 12px;
+            padding-right: 12px;
           }
           .cart-address-body,
           .cart-summary-body {
-            padding-left: 18px;
-            padding-right: 18px;
+            padding-left: 12px;
+            padding-right: 12px;
           }
           .cart-special-rail {
-            grid-auto-columns: minmax(280px, 84%);
+            grid-auto-columns: minmax(220px, 78%);
+          }
+          .cart-premium-card {
+            border-radius: 18px;
+          }
+          .cart-special-card {
+            border-radius: 16px;
+            padding: 9px;
+          }
+          .cart-special-card-inner {
+            grid-template-columns: 56px minmax(0,1fr) auto;
+            gap: 8px;
+            padding: 9px;
+            border-radius: 12px;
+          }
+          .cart-special-thumb {
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+            padding: 7px;
+          }
+          .cart-special-title {
+            font-size: 0.8rem;
+            line-height: 1.22;
+          }
+          .cart-special-qty {
+            font-size: 0.7rem;
+          }
+          .cart-special-price strong {
+            font-size: 0.88rem;
+          }
+          .cart-special-add {
+            min-width: 66px;
+            height: 36px;
+            border-radius: 12px;
+            font-size: 0.82rem;
+            padding: 0 9px;
+          }
+          .cart-special-note {
+            margin-top: 8px;
+            font-size: 0.72rem;
+          }
+          .cart-special-note i {
+            width: 24px;
+            height: 24px;
+            border-radius: 8px;
+          }
+          .cart-delivery-card {
+            padding-top: 12px;
+            padding-bottom: 12px;
+            gap: 8px;
+          }
+          .cart-delivery-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            font-size: 1rem;
+          }
+          .cart-delivery-title {
+            font-size: 0.92rem;
+          }
+          .cart-delivery-sub {
+            font-size: 0.76rem;
           }
           .cart-item-row {
-            grid-template-columns: 84px minmax(0,1fr);
-            gap: 14px;
+            grid-template-columns: 68px minmax(0,1fr);
+            gap: 9px;
+            padding-top: 12px;
+            padding-bottom: 12px;
           }
           .cart-item-thumb {
-            width: 84px;
-            height: 84px;
+            width: 68px;
+            height: 68px;
+            border-radius: 12px;
+            padding: 7px;
+          }
+          .cart-item-brand {
+            font-size: 0.58rem;
+          }
+          .cart-item-name {
+            margin-top: 4px;
+            font-size: 0.86rem;
+            line-height: 1.22;
+          }
+          .cart-item-meta,
+          .cart-item-link {
+            font-size: 0.74rem;
+          }
+          .cart-item-actions {
+            margin-top: 6px;
           }
           .cart-item-side {
             grid-column: 2;
@@ -974,24 +1052,40 @@ export default function CartPage({
             width: 100%;
           }
           .cart-qty-pill {
-            min-width: 122px;
-            height: 48px;
-            border-radius: 16px;
+            min-width: 98px;
+            height: 38px;
+            border-radius: 12px;
+            gap: 6px;
+            padding: 0 8px;
+          }
+          .cart-qty-pill button {
+            width: 20px;
+            height: 20px;
+            font-size: 1rem;
+          }
+          .cart-qty-pill span {
+            font-size: 0.86rem;
+          }
+          .cart-price-block strong {
+            font-size: 0.9rem;
+          }
+          .cart-price-block span {
+            font-size: 0.7rem;
           }
           .cart-summary {
             display: none;
           }
           .cart-mobile-sticky {
             position: fixed;
-            left: 12px;
-            right: 12px;
-            bottom: 12px;
+            left: 14px;
+            right: 14px;
+            bottom: 10px;
             z-index: 60;
             display: block;
           }
           .cart-mobile-sticky-shell {
-            border-radius: 26px;
-            padding: 12px;
+            border-radius: 22px;
+            padding: 9px;
             background: rgba(18,35,63,0.16);
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
@@ -999,19 +1093,19 @@ export default function CartPage({
           }
           .cart-mobile-sticky-btn {
             width: 100%;
-            min-height: 56px;
+            min-height: 46px;
             border: none;
-            border-radius: 18px;
+            border-radius: 15px;
             background: linear-gradient(180deg, #1d5ba0 0%, #174a84 100%);
             color: #fff;
             font-family: "Outfit", "Quicksand", sans-serif;
-            font-size: 1rem;
+            font-size: 0.9rem;
             font-weight: 800;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
+            gap: 8px;
           }
           .cart-mobile-sticky-meta {
             display: flex;
@@ -1019,30 +1113,30 @@ export default function CartPage({
             justify-content: space-between;
             gap: 12px;
             color: #fff;
-            font-size: 0.84rem;
-            margin-bottom: 10px;
+            font-size: 0.74rem;
+            margin-bottom: 7px;
             padding: 0 4px;
           }
           .cart-mobile-sticky-meta strong {
             display: block;
-            font-size: 0.96rem;
+            font-size: 0.86rem;
           }
         }
 
         @media (max-width: 520px) {
           .cart-special-card-inner {
-            grid-template-columns: 68px minmax(0,1fr);
+            grid-template-columns: 56px minmax(0,1fr);
           }
           .cart-special-add {
             grid-column: 1 / -1;
             width: 100%;
           }
           .cart-special-thumb {
-            width: 68px;
-            height: 68px;
+            width: 56px;
+            height: 56px;
           }
           .cart-item-name {
-            font-size: 0.98rem;
+            font-size: 0.88rem;
           }
           .cart-item-side {
             flex-direction: column;
@@ -1095,8 +1189,8 @@ export default function CartPage({
                             <div className="cart-special-title">{getTranslatedName(product.name)}</div>
                             <div className="cart-special-qty">{product.quantity || product.brand || "1 pack"}</div>
                             <div className="cart-special-price">
-                              <strong>{product.price}</strong>
-                              {product.oldPrice ? <span>{product.oldPrice}</span> : null}
+                              <strong>{formatCurrencyDisplay(product.price, language)}</strong>
+                              {product.oldPrice ? <span>{formatCurrencyDisplay(product.oldPrice, language)}</span> : null}
                             </div>
                           </div>
                           <button
@@ -1171,8 +1265,8 @@ export default function CartPage({
                               <button type="button" onClick={() => onUpdateQty(item._uid, item.quantity + 1)}>+</button>
                             </div>
                             <div className="cart-price-block">
-                              {item.oldPrice ? <span>{item.oldPrice}</span> : null}
-                              <strong>{formatAmount(lineTotal, getCurrencySymbol(item.price))}</strong>
+                              {item.oldPrice ? <span>{formatCurrencyDisplay(item.oldPrice, language)}</span> : null}
+                              <strong>{formatAmount(lineTotal, currency)}</strong>
                             </div>
                           </div>
                         </article>
@@ -1272,8 +1366,8 @@ export default function CartPage({
                         </div>
                         <div className="cart-rec-name">{getTranslatedName(product.name)}</div>
                         <div className="cart-rec-price">
-                          <strong>{product.price}</strong>
-                          {product.oldPrice ? <span>{product.oldPrice}</span> : null}
+                          <strong>{formatCurrencyDisplay(product.price, language)}</strong>
+                          {product.oldPrice ? <span>{formatCurrencyDisplay(product.oldPrice, language)}</span> : null}
                         </div>
                         <button
                           type="button"

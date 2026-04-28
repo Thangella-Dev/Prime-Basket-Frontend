@@ -1,6 +1,7 @@
 // src/pages/PaymentPage.jsx
 import { useState } from "react";
 import { useT } from "../i18n/translations";
+import { formatCurrencyAmount, getCurrencyPrefix, parseCurrencyNumber } from "../utils/currency";
 
 const PAYMENT_METHODS = [
   { id: "upi",        icon: "fa-mobile-alt"    },
@@ -24,7 +25,7 @@ const BANKS = [
 
 export default function PaymentPage({ cart, total, delivery, address, onBack, onSuccess, language = "en" }) {
   const t = useT(language);
-  const currency = language === "ke" ? "KES " : "₹";
+  const currency = getCurrencyPrefix(language);
   const [method, setMethod]         = useState("upi");
   const [upiApp, setUpiApp]         = useState("gpay");
   const [upiId, setUpiId]           = useState("");
@@ -507,7 +508,7 @@ export default function PaymentPage({ cart, total, delivery, address, onBack, on
 
               <div className="pay-summary-items">
                 {cart.map((item) => {
-                  const price = parseFloat(String(item.price || "").replace(/[^0-9.]/g, "")) || 0;
+                  const price = parseCurrencyNumber(item.price);
                   const translatedName = getTranslatedName(item.name);
                   return (
                     <div key={item._uid} className="pay-summary-item">

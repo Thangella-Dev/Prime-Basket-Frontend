@@ -380,6 +380,26 @@ export default function Header({
 
             <div className="mobile-drawer-section">
               <div className="mobile-section-head">
+                <span>{language === "ke" ? "Msaada wa haraka" : "Quick help"}</span>
+                <small>{language === "ke" ? "Fungua PrimeBot ukiihitaji." : "Open PrimeBot whenever you need help."}</small>
+              </div>
+              <div className="mobile-quick-actions">
+                <button
+                  type="button"
+                  className="mobile-quick-chip"
+                  onClick={() => {
+                    setDrawerOpen(false);
+                    window.dispatchEvent(new CustomEvent("open-chatbot"));
+                  }}
+                >
+                  <i className="fas fa-comment-dots"></i>
+                  <span>{language === "ke" ? "Muulize PrimeBot" : "Ask PrimeBot"}</span>
+                </button>
+              </div>
+            </div>
+
+            <div className="mobile-drawer-section">
+              <div className="mobile-section-head">
                 <span>{language === "ke" ? "Mwonekano" : "Appearance"}</span>
                 <small>{language === "ke" ? "" : ""}</small>
               </div>

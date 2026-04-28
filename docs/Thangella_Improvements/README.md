@@ -1,6 +1,6 @@
 # Thangella Improvements
 
-Last updated: April 27, 2026
+Last updated: April 28, 2026
 
 ## Purpose
 
@@ -83,6 +83,10 @@ The application frontend is now in a much stronger real-world state for:
 - better deployed catalog resilience outside the Swahili flow
 - clearer header feedback for detected location and notification access
 - a tighter and more premium first-load experience
+- a more premium mobile header and lower action-bar treatment using blue glass-style surfaces
+- smaller and better-balanced mobile slideshow and checkout presentation
+- home-only chatbot launcher behavior with manual drawer access on non-home screens
+- cleaner runtime stability around currency rendering in cart and checkout routes
 
 ## Important Honest Note
 

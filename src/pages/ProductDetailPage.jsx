@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { database, hasFirebaseConfig } from "../firebase";
 import { ref, get } from "firebase/database";
 import { useT } from "../i18n/translations";
+import { mergeCategoryProducts } from "../data/catalogFallback";
 
 const allCoupons = [
   { code: "ONECARD",  text: "Get 5% off with OneCard"                  },
@@ -75,23 +76,31 @@ export default function ProductDetailPage({ product, onBack, onAddCart, onDecrea
 
   useEffect(() => {
     setLoadingSimilar(true);
+    const relCats = RELATED[product._cat] || ["fruits", "vegetables", "dairyProducts"];
+
     if (!hasFirebaseConfig || !database) {
-      setSimilar([]);
+      setSimilar(relCats.flatMap((cat) => mergeCategoryProducts(cat)).slice(0, 10));
       setLoadingSimilar(false);
       return;
     }
-    const relCats = RELATED[product._cat] || ["fruits", "vegetables", "dairyProducts"];
     Promise.all(
       relCats.map((cat) =>
         get(ref(database, "categories/" + cat)).then((snap) => {
           const v = snap.val();
-          if (!v) return [];
-          return Object.values(v).slice(0, 4).map((p, i) => ({
-            ...p, _cat: cat, _index: i, _uid: `${cat}_${i}`,
-          }));
+          const liveProducts = v
+            ? Object.values(v).slice(0, 4).map((p, i) => ({
+                ...p, _cat: cat, _index: i, _uid: `${cat}_${i}`,
+              }))
+            : [];
+          return mergeCategoryProducts(cat, liveProducts).slice(0, 4);
         })
       )
-    ).then((res) => { setSimilar(res.flat().slice(0, 10)); setLoadingSimilar(false); });
+    )
+      .then((res) => { setSimilar(res.flat().slice(0, 10)); setLoadingSimilar(false); })
+      .catch(() => {
+        setSimilar(relCats.flatMap((cat) => mergeCategoryProducts(cat)).slice(0, 10));
+        setLoadingSimilar(false);
+      });
   }, [product._uid]);
 
   const handleShare = async () => {

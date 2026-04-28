@@ -3,7 +3,8 @@ import { database, hasFirebaseConfig } from "../firebase";
 import { ref, get } from "firebase/database";
 import { useT } from "../i18n/translations";
 import { KENYA_ALL_PRODUCTS, KENYA_DEALS, KENYA_SECTIONS } from "../data/kenya_products";
-import { getFallbackCategoryProducts } from "../data/catalogFallback";
+import { getFallbackCategoryProducts, mergeCategoryProducts } from "../data/catalogFallback";
+import { formatCurrencyDisplay } from "../utils/currency";
 import { safeSessionGet, safeSessionRemove, safeSessionSet } from "../utils/safeStorage";
 import HeroSlider from "../components/HeroSlider";
 
@@ -55,7 +56,10 @@ const getRailMetricsForWidth = (width, itemCount) => {
 const fetchCategory = (cat) =>
   get(ref(database, `categories/${cat}`)).then((snap) => {
     const val = snap.val();
-    return val ? Object.values(val).map((p, i) => ({ ...p, _cat: cat, _index: i, _uid: `${cat}_${i}` })) : [];
+    const liveProducts = val
+      ? Object.values(val).map((p, i) => ({ ...p, _cat: cat, _index: i, _uid: `${cat}_${i}` }))
+      : [];
+    return mergeCategoryProducts(cat, liveProducts);
   });
 
 const fetchWithCache = async (cat) => {
@@ -233,13 +237,18 @@ export default function HomePage({
         const [ts, tr, ra, tp] = mcValues;
 
         if (!cancelled) {
-          setPopular15(shuffle(allPopular).slice(0, 15));
-          setDeals(shuffle(allDeals).slice(0, 4));
+          const fallbackSections = buildFallbackHomeSections();
+          setPopular15(
+            shuffle(allPopular.length ? allPopular : fallbackSections.popular15).slice(0, 15)
+          );
+          setDeals(
+            shuffle(allDeals.length ? allDeals : fallbackSections.deals).slice(0, 4)
+          );
           setMultiCols({
-            topSelling: ts.slice(0, 6),
-            trending: tr.slice(0, 6),
-            recentlyAdded: ra.slice(0, 6),
-            topRated: tp.slice(0, 6),
+            topSelling: (ts.length ? ts : fallbackSections.multiCols.topSelling).slice(0, 6),
+            trending: (tr.length ? tr : fallbackSections.multiCols.trending).slice(0, 6),
+            recentlyAdded: (ra.length ? ra : fallbackSections.multiCols.recentlyAdded).slice(0, 6),
+            topRated: (tp.length ? tp : fallbackSections.multiCols.topRated).slice(0, 6),
           });
           setLoading(false);
         }

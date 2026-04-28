@@ -8,7 +8,7 @@ import HomePage from "./pages/HomePage";
 import { database, hasFirebaseConfig } from "./firebase";
 import { ref, get } from "firebase/database";
 import { KENYA_ALL_PRODUCTS } from "./data/kenya_products";
-import { getFallbackProductByUid } from "./data/catalogFallback";
+import { getFallbackProductByUid, mergeCategoryProducts } from "./data/catalogFallback";
 import { translations } from "./i18n/translations";
 import { safeLocalGet, safeLocalRemove, safeLocalSet } from "./utils/safeStorage";
 import { applySeo, buildAppPath, buildHistoryState, parseLocationToState } from "./utils/appSeo";
@@ -159,7 +159,10 @@ export default function App() {
 
     try {
       const snapshot = await get(ref(database, `categories/${resolvedCategory}`));
-      const products = mapFirebaseProducts(resolvedCategory, snapshot.val());
+      const products = mergeCategoryProducts(
+        resolvedCategory,
+        mapFirebaseProducts(resolvedCategory, snapshot.val())
+      );
       return products.find((product) => product._uid === uid) || getFallbackProductByUid(resolvedCategory, uid);
     } catch (error) {
       console.error("Route product lookup failed:", error);
