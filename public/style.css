@@ -1286,6 +1286,11 @@ body.prime-drawer-open .hamburger * {
   .nav-location-banner-copy span {
     font-size: 0.71rem;
   }
+
+  .nav-location-banner-inline { display: none; }
+  .mobile-location { display: block; }
+  .nav-secondary .search-wrapper { display: none; }
+  .nav-secondary .nav-search-copy { display: none; }
 }
 
 /* ── MOBILE MENU (Side Drawer) ── */
@@ -3017,6 +3022,24 @@ body[data-theme="dark"] .footer-divider {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+.mobile-location { display: none; }
+
+@media (max-width: 768px) {
+  .nav-location-banner-inline { display: none; }
+  .mobile-location { display: flex; width: 100%; }
+  .mobile-location .nav-location-banner-copy {
+    min-width: 0;
+    width: 100%;
+  }
+  .mobile-location .nav-location-banner-icon {
+    width: 34px;
+    height: 34px;
+  }
+  .mobile-location .nav-location-banner-copy {
+    padding: 10px 12px;
+    border-radius: 16px;
+  }
 }
 .nav-location-hint {
   max-width: 1400px;

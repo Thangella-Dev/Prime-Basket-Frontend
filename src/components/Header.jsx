@@ -173,20 +173,42 @@ export default function Header({
   }, [drawerOpen, dropdownOpen, notesOpen, searchOpen]);
 
   useEffect(() => {
-    if (typeof window === "undefined" || !navigator.permissions?.query) return;
+    if (typeof window === "undefined" || locationState) return;
 
     let cancelled = false;
-    navigator.permissions
-      .query({ name: "geolocation" })
-      .then((status) => {
-        if (!cancelled && status.state === "granted" && !locationState) {
-          handleDetectLocation(true);
+
+    const attemptAutoDetect = async () => {
+      if (cancelled) return;
+
+      // Try to auto-detect location on app load
+      try {
+        await handleDetectLocation(true);
+      } catch (error) {
+        // If auto-detect fails (no permission yet), try checking permission state
+        if (navigator.permissions?.query) {
+          try {
+            const status = await navigator.permissions.query({ name: "geolocation" });
+            if (!cancelled && status.state === "prompt") {
+              // Permission not yet granted, try to request it
+              try {
+                await handleDetectLocation(false);
+              } catch (err) {
+                // User denied or error occurred, do nothing
+              }
+            }
+          } catch (err) {
+            // permissions.query failed, fallback to silent attempt already done
+          }
         }
-      })
-      .catch(() => {});
+      }
+    };
+
+    // Small delay to avoid race conditions on app start
+    const timer = setTimeout(attemptAutoDetect, 500);
 
     return () => {
       cancelled = true;
+      clearTimeout(timer);
     };
   }, []);
 
@@ -753,13 +775,23 @@ export default function Header({
           <span></span><span></span><span></span>
         </button>
       </div>
-
         <div className="nav-secondary">
         <div className="nav-search-row">
           <div className="nav-search-inner">
             <div className="nav-search-copy">
               <span className="nav-search-note">Search products or categories instantly</span>
             </div>
+            {!drawerOpen && (
+              <div className="nav-location-banner mobile-location">
+                <div className="nav-location-banner-icon">
+                  <i className="fas fa-location-dot"></i>
+                </div>
+                <div className="nav-location-banner-copy">
+                  <strong>{locationBannerTitle}</strong>
+                  <span>{locationBannerCopy}</span>
+                </div>
+              </div>
+            )}
             <div className="mobile-search-actions">
               <div className="mobile-browse-wrapper" ref={mobileBrowseRef}>
                 <button
