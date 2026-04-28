@@ -2,6 +2,13 @@ import { useState, useRef, useEffect } from "react";
 import { useSearch } from "../hooks/useSearch";
 import { useT } from "../i18n/translations";
 
+function dismissKeyboard(target) {
+  target?.blur?.();
+  if (typeof document !== "undefined" && document.activeElement instanceof HTMLElement) {
+    document.activeElement.blur();
+  }
+}
+
 export default function SearchBox({ onCategorySelect, onOpenProduct, mobile = false, language = "en" }) {
   const t = useT(language);
   const { search, indexReady } = useSearch();
@@ -57,6 +64,7 @@ export default function SearchBox({ onCategorySelect, onOpenProduct, mobile = fa
     setResults({ categories: [], products: [] });
     setOpen(false);
     setActiveIdx(-1);
+    dismissKeyboard(inputRef.current);
     if (item.type === "category") onCategorySelect?.(item.data.value);
     else                          onOpenProduct?.(item.data);
   };
@@ -64,7 +72,11 @@ export default function SearchBox({ onCategorySelect, onOpenProduct, mobile = fa
   const handleSubmit = (e) => {
     e.preventDefault();
     if (activeIdx >= 0 && allItems[activeIdx]) { handleSelect(allItems[activeIdx]); return; }
-    if (allItems.length > 0) handleSelect(allItems[0]);
+    if (allItems.length > 0) {
+      handleSelect(allItems[0]);
+      return;
+    }
+    dismissKeyboard(inputRef.current);
   };
 
   const handleKeyDown = (e) => {

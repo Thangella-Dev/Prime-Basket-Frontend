@@ -40,6 +40,8 @@ What changed:
 - fixed mobile notifications panel opening and layering behavior
 - premium glass-style mobile header and lower browse/action bar refinements
 - manual PrimeBot access from the side menu while keeping the floating launcher home-only
+- automatic keyboard dismissal after search selection/chat send actions
+- premium persistent detected-location banner below the header
 
 ## Homepage Hero and Curated Shelves
 
@@ -163,6 +165,7 @@ What changed:
 - `docs/Thangella_Improvements/README.md`
 - `docs/Thangella_Improvements/03_Functional_and_Stability_Fixes.md`
 - `docs/Thangella_Improvements/12_Audit_and_QA_Update_2026_04_27.md`
+- `docs/Thangella_Improvements/13_English_Product_Fetch_Issue_and_Fix.md`
 
 What changed:
 
@@ -170,3 +173,4 @@ What changed:
 - latest verification notes
 - latest UX/stability cleanup references
 - latest mobile header, chatbot access, hero sizing, checkout density, and runtime currency-fix references
+- dedicated explanation of the English-vs-Swahili deployed catalog behavior and the implemented fallback hardening

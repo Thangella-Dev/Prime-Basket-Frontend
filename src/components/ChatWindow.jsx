@@ -7,6 +7,13 @@ import {
 } from "../services/firebaseApi";
 import { useT, translations } from "../i18n/translations";
 
+function dismissKeyboard(target) {
+  target?.blur?.();
+  if (typeof document !== "undefined" && document.activeElement instanceof HTMLElement) {
+    document.activeElement.blur();
+  }
+}
+
 // ── Telugu product name map ────────────────────────────────────────────────────
 const TELUGU_NAMES = {
   Tomatoes: "టమోటాలు",
@@ -1425,7 +1432,7 @@ export default function ChatWindow({
       setMessages((prev) => [...prev, userMsg]);
       setInput("");
       setLoading(true);
-      inputRef.current?.focus();
+      dismissKeyboard(inputRef.current);
 
       try {
         await saveUserMessage(sessionId, text);

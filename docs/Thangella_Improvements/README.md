@@ -54,6 +54,9 @@ understand exactly what changed, what is ready, what still depends on backend/cl
 12. `12_Audit_and_QA_Update_2026_04_27.md`
    Latest frontend audit and QA update covering alert-removal cleanup, account/cart/support flow polish, build verification, and the current honest verification scope.
 
+13. `13_English_Product_Fetch_Issue_and_Fix.md`
+   Dedicated explanation of why English product fetching could fail on Vercel while Swahili still worked, what frontend hardening was added, and which Firebase/Vercel settings still need verification.
+
 ## Additional Project Docs
 
 - Root `README.md`
@@ -82,6 +85,8 @@ The application frontend is now in a much stronger real-world state for:
 - stronger mobile navigation, category browsing balance, and language-linked checkout currency behavior
 - better deployed catalog resilience outside the Swahili flow
 - clearer header feedback for detected location and notification access
+- automatic keyboard dismissal after real search/chat send actions on mobile
+- a premium persistent detected-location banner below the header
 - a tighter and more premium first-load experience
 - a more premium mobile header and lower action-bar treatment using blue glass-style surfaces
 - smaller and better-balanced mobile slideshow and checkout presentation

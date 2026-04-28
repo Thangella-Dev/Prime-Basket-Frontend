@@ -292,6 +292,10 @@ export default function Header({
   const locationLabel = locationLoading
     ? locationUi.detecting
     : locationState?.label || locationUi.detect;
+  const locationBannerTitle =
+    language === "ke" ? "Unanunua kwa eneo hili" : "Shopping for this area";
+  const locationBannerCopy =
+    locationState?.fullAddress || locationState?.label || locationUi.unavailable;
   const languageOptions = [
     { value: "en", label: "English" },
     { value: "ke", label: "Swahili" },
@@ -817,6 +821,17 @@ export default function Header({
         </div>
       </div>
 
+      {!drawerOpen && locationState && (
+        <div className="nav-location-banner">
+          <div className="nav-location-banner-icon">
+            <i className="fas fa-location-dot"></i>
+          </div>
+          <div className="nav-location-banner-copy">
+            <strong>{locationBannerTitle}</strong>
+            <span>{locationBannerCopy}</span>
+          </div>
+        </div>
+      )}
       {(locationError || locationNotice) && !drawerOpen && (
         <div className={`nav-location-hint${locationNotice ? " success" : ""}`}>
           {locationError || locationNotice}
