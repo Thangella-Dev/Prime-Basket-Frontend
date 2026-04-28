@@ -95,13 +95,27 @@ export function detectCurrentLocation(options = {}) {
       return;
     }
 
+    // Check for HTTPS/secure context (required for geolocation in modern browsers)
     if (typeof window !== "undefined" && !window.isSecureContext) {
-      reject(new Error("Location works only on a secure HTTPS site."));
-      return;
+      // Some browsers might still work on localhost over HTTP
+      if (!window.location.hostname.includes("localhost") && window.location.protocol !== "https:") {
+        reject(new Error("Location works only on a secure HTTPS site."));
+        return;
+      }
     }
+
+    const timeout = options.timeout || 15000; // Increased timeout for Chrome compatibility
+    let timeoutId = null;
+
+    const timeoutFn = () => {
+      reject(new Error("Location request timed out. Please try again or enable location manually."));
+    };
+
+    timeoutId = setTimeout(timeoutFn, timeout);
 
     navigator.geolocation.getCurrentPosition(
       async (position) => {
+        clearTimeout(timeoutId);
         const latitude = position.coords.latitude;
         const longitude = position.coords.longitude;
         const location = await reverseGeocode(latitude, longitude);
@@ -109,15 +123,23 @@ export function detectCurrentLocation(options = {}) {
         resolve(location);
       },
       (error) => {
-        if (error.code === 1) reject(new Error("Location access was denied."));
-        else if (error.code === 2) reject(new Error("Location could not be determined."));
-        else if (error.code === 3) reject(new Error("Location request timed out."));
-        else reject(new Error("Unable to detect location."));
+        clearTimeout(timeoutId);
+        let errorMsg = "Unable to detect location.";
+        
+        if (error.code === 1) {
+          errorMsg = "Location permission denied. Please enable location in your browser settings.";
+        } else if (error.code === 2) {
+          errorMsg = "Your location could not be determined. Please check your location settings.";
+        } else if (error.code === 3) {
+          errorMsg = "Location request timed out. Please try again.";
+        }
+        
+        reject(new Error(errorMsg));
       },
       {
-        enableHighAccuracy: true,
-        timeout: 12000,
-        maximumAge: options.forceFresh ? 0 : 120000,
+        enableHighAccuracy: false, // Set to false for Chrome compatibility, as high accuracy can be slower
+        timeout: timeout,
+        maximumAge: options.forceFresh ? 0 : 300000, // 5 min cache for better UX
       }
     );
   });

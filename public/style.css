@@ -1185,12 +1185,16 @@ body.prime-drawer-open .hamburger * {
     font-size: 0.55rem;
   }
 .mobile-header-notes-dropdown {
-  top: calc(100% + 10px);
-  right: 0;
-  left: auto;
+  position: fixed !important;
+  top: auto !important;
+  right: 8px !important;
+  left: auto !important;
+  bottom: auto;
   transform: none;
-  width: min(92vw, 348px);
+  width: min(calc(100vw - 16px), 360px);
+  max-height: 60vh;
   z-index: 2300;
+  margin-top: 0;
 }
   .mobile-header-icon-btn:hover,
   .mobile-header-icon-btn:active {
@@ -2221,6 +2225,56 @@ body[data-theme="dark"] .banner-content h2 {
 body[data-theme="dark"] .footer {
   background: linear-gradient(180deg, #08111f 0%, #0c1728 100%);
   border-top-color: rgba(159,176,200,0.14);
+}
+
+body[data-theme="dark"] .dropdown-menu,
+body[data-theme="dark"] .mobile-browse-menu {
+  background: linear-gradient(180deg, rgba(14,24,40,0.98), rgba(18,31,50,0.98));
+  border-color: rgba(74,95,130,0.42);
+  box-shadow: 0 24px 50px rgba(0,0,0,0.28);
+}
+
+body[data-theme="dark"] .dropdown-menu a,
+body[data-theme="dark"] .mobile-browse-menu a {
+  color: var(--navy);
+}
+
+body[data-theme="dark"] .dropdown-menu a:hover,
+body[data-theme="dark"] .mobile-browse-menu a:hover {
+  background: rgba(15,91,215,0.12);
+  color: var(--blue);
+}
+
+body[data-theme="dark"] .mobile-language-menu {
+  background: linear-gradient(180deg, rgba(14,24,40,0.98), rgba(18,31,50,0.98));
+  border-color: rgba(74,95,130,0.42);
+}
+
+body[data-theme="dark"] .mobile-language-option {
+  color: var(--navy);
+}
+
+body[data-theme="dark"] .mobile-language-option.active,
+body[data-theme="dark"] .mobile-language-option:hover {
+  background: rgba(15,91,215,0.12);
+  color: var(--blue);
+}
+
+body[data-theme="dark"] .search-overlay-card {
+  background: linear-gradient(180deg, rgba(14,24,40,0.99), rgba(18,31,50,0.99));
+  border-color: rgba(74,95,130,0.42);
+  box-shadow: 0 26px 60px rgba(0,0,0,0.32);
+}
+
+body[data-theme="dark"] .search-overlay-head strong,
+body[data-theme="dark"] .search-overlay-close {
+  color: var(--navy);
+  background: linear-gradient(180deg, rgba(14,24,40,0.98), rgba(18,31,50,0.98));
+  border-color: rgba(74,95,130,0.22);
+}
+
+body[data-theme="dark"] .mobile-browse-btn {
+  background: linear-gradient(180deg, rgba(15,91,215,0.85), rgba(10,61,150,0.92));
 }
 
 body[data-theme="dark"] .footer-col h4,

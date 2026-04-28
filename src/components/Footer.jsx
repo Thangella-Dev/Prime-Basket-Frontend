@@ -50,25 +50,25 @@ export default function Footer({ language = "en" }) {
           <ul className="contact-list">
             <li>
               <span className="ci ci-addr">
-                <i className="fa-solid fa-location-dot" style={{ color: "#1d5ba0", fontSize: "18px" }}></i>
+                <i className="fa-solid fa-location-dot" style={{ color: "#0f5bd7", fontSize: "18px" }}></i>
               </span>
               <span><strong>{t.footer?.address || "Address"}</strong> KPHB, JNTU Road, Hyderabad - 500085</span>
             </li>
             <li>
               <span className="ci ci-phone">
-                <i className="fa-solid fa-headset" style={{ color: "#1d5ba0", fontSize: "15px" }}></i>
+                <i className="fa-solid fa-headset" style={{ color: "#0f5bd7", fontSize: "15px" }}></i>
               </span>
               <span>{t.footer?.callUs || "Call Us"} &nbsp;<a href="tel:+918008550199">+918008550199</a></span>
             </li>
             <li>
               <span className="ci ci-email">
-                <i className="fa-solid fa-envelope-open-text" style={{ color: "#1d5ba0", fontSize: "15px" }}></i>
+                <i className="fa-solid fa-envelope-open-text" style={{ color: "#0f5bd7", fontSize: "15px" }}></i>
               </span>
               <span>{t.footer?.email || "Email"} &nbsp;<a href="mailto:support@PrimeBasket.com">support@PrimeBasket.com</a></span>
             </li>
             <li>
               <span className="ci ci-hours">
-                <i className="fa-solid fa-business-time" style={{ color: "#1d5ba0", fontSize: "15px" }}></i>
+                <i className="fa-solid fa-business-time" style={{ color: "#0f5bd7", fontSize: "15px" }}></i>
               </span>
               <span>{t.footer?.hours || "Hours"} 10:00 – 18:00, Mon – Sat</span>
             </li>
