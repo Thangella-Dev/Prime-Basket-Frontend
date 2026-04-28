@@ -817,21 +817,20 @@ export default function Header({
                 language={language}
               />
             </div>
+            {!drawerOpen && locationState && (
+              <div className="nav-location-banner nav-location-banner-inline">
+                <div className="nav-location-banner-icon">
+                  <i className="fas fa-location-dot"></i>
+                </div>
+                <div className="nav-location-banner-copy">
+                  <strong>{locationBannerTitle}</strong>
+                  <span>{locationBannerCopy}</span>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </div>
-
-      {!drawerOpen && locationState && (
-        <div className="nav-location-banner">
-          <div className="nav-location-banner-icon">
-            <i className="fas fa-location-dot"></i>
-          </div>
-          <div className="nav-location-banner-copy">
-            <strong>{locationBannerTitle}</strong>
-            <span>{locationBannerCopy}</span>
-          </div>
-        </div>
-      )}
       {(locationError || locationNotice) && !drawerOpen && (
         <div className={`nav-location-hint${locationNotice ? " success" : ""}`}>
           {locationError || locationNotice}

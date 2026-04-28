@@ -95,7 +95,7 @@ export default function SearchBox({ onCategorySelect, onOpenProduct, mobile = fa
         .sb-wrap {
           position: relative;
           width: 100%;
-          height: 44px;
+          height: 38px;
         }
 
         /* Form expands symmetrically from the middle */
@@ -106,7 +106,7 @@ export default function SearchBox({ onCategorySelect, onOpenProduct, mobile = fa
           transform: translateX(-50%);
           width: 100%;
           max-width: 320px;
-          height: 44px;
+          height: 38px;
           display: flex;
           align-items: center;
           background: rgba(255,255,255,0.96);
@@ -158,8 +158,8 @@ export default function SearchBox({ onCategorySelect, onOpenProduct, mobile = fa
         .sb-input::placeholder { color: #9aa7bb; }
 
         .sb-btn {
-          width: 44px;
-          height: 36px;
+          width: 40px;
+          height: 34px;
           margin: 0 4px 0 0;
           background: linear-gradient(135deg, #1f5ca1, #1f5ca1);
           border: none;
