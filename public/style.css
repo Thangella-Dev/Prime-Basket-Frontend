@@ -3292,7 +3292,8 @@ body[data-theme="dark"] .footer-divider {
 }
 .nav-location-banner {
   max-width: 380px;
-  margin: 0;
+  width: min(100%, 380px);
+  margin: 0 auto;
   padding: 0;
   display: flex;
   align-items: center;
