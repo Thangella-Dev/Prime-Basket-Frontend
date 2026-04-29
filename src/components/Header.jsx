@@ -754,7 +754,19 @@ export default function Header({
         </button>
       </div>
 
-        <div className="nav-secondary">
+      {!drawerOpen && locationState && (
+        <div className="nav-location-banner">
+          <div className="nav-location-banner-icon">
+            <i className="fas fa-location-dot"></i>
+          </div>
+          <div className="nav-location-banner-copy">
+            <strong>{locationBannerTitle}</strong>
+            <span>{locationBannerCopy}</span>
+          </div>
+        </div>
+      )}
+
+      <div className="nav-secondary">
         <div className="nav-search-row">
           <div className="nav-search-inner">
             <div className="nav-search-copy">
@@ -821,17 +833,6 @@ export default function Header({
         </div>
       </div>
 
-      {!drawerOpen && locationState && (
-        <div className="nav-location-banner">
-          <div className="nav-location-banner-icon">
-            <i className="fas fa-location-dot"></i>
-          </div>
-          <div className="nav-location-banner-copy">
-            <strong>{locationBannerTitle}</strong>
-            <span>{locationBannerCopy}</span>
-          </div>
-        </div>
-      )}
       {(locationError || locationNotice) && !drawerOpen && (
         <div className={`nav-location-hint${locationNotice ? " success" : ""}`}>
           {locationError || locationNotice}
