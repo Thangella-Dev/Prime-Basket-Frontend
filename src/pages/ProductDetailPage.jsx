@@ -65,6 +65,13 @@ export default function ProductDetailPage({ product, onBack, onAddCart, onDecrea
   };
 
   const translatedName = getTranslatedName(product.name);
+  const deliveryText = product.delivery || "Free Delivery";
+  const unitLabel = product.standard || product.unit || product.quantity || "1 unit";
+  const stockInfo = product.inStock === false
+    ? { text: t.product.outOfStock, klass: "outofstock", disabled: true }
+    : product.stock != null && product.stock <= 3
+      ? { text: `Only ${product.stock} left`, klass: "warning", disabled: false }
+      : { text: t.product.inStock || "In Stock", klass: "instock", disabled: false };
 
   const discountPct = (() => {
     const old = parseFloat(String(product.oldPrice || "").replace(/[^0-9.]/g, ""));
@@ -151,6 +158,7 @@ export default function ProductDetailPage({ product, onBack, onAddCart, onDecrea
         .pdp-add-btn:hover { background:#174d8a; }
         .pdp-add-btn.added { background:#16a34a; }
         .pdp-add-btn.added:hover { background:#15803d; }
+        .pdp-add-btn[disabled] { opacity:.55; cursor:not-allowed; background:#94a3b8; box-shadow:none; }
         .pdp-qty-inline { display:flex; align-items:center; justify-content:space-between; background:var(--green); border-radius:8px; padding:6px 12px; height:46px; color:#fff; font-weight:700; margin-top:auto; width:100%; }
         .pdp-qty-inline button { background:transparent; border:none; color:#fff; font-size:24px; cursor:pointer; width:40px; line-height:1; }
 
@@ -163,6 +171,12 @@ export default function ProductDetailPage({ product, onBack, onAddCart, onDecrea
         .pdp-by strong { color:#1d5ba0; font-weight:700; }
         .pdp-star { display:inline-flex; align-items:center; gap:5px; background:var(--bg); border:1px solid var(--border); border-radius:20px; padding:3px 10px; font-size:12px; font-weight:700; color:var(--dark); }
         .pdp-star span { color:var(--body); font-weight:400; }
+        .pdp-detail-row { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:18px; }
+        .pdp-detail-pill { display:inline-flex; align-items:center; gap:8px; background:#f8faff; border:1px solid var(--border); border-radius:999px; padding:8px 12px; font-size:12px; font-weight:700; color:var(--dark); }
+        .pdp-detail-pill i { width:16px; display:inline-flex; align-items:center; justify-content:center; font-size:12px; color:#1d5ba0; }
+        .pdp-detail-pill.instock { color:#166534; background:#dcfce7; border-color:#bbf7d0; }
+        .pdp-detail-pill.warning { color:#92400e; background:#fef3c7; border-color:#fde68a; }
+        .pdp-detail-pill.outofstock { color:#b91c1c; background:#fee2e2; border-color:#fecaca; }
         .pdp-prices { display:flex; align-items:baseline; gap:10px; margin-bottom:4px; flex-wrap:wrap; }
         .pdp-price { font-size:30px; font-weight:800; color:#1d5ba0; font-family:'Quicksand',sans-serif; }
         .pdp-oldprice { font-size:17px; color:var(--body); text-decoration:line-through; }
@@ -363,9 +377,10 @@ export default function ProductDetailPage({ product, onBack, onAddCart, onDecrea
                 ) : (
                   <button
                     className="pdp-add-btn"
+                    disabled={stockInfo.disabled}
                     onClick={() => onAddCart && onAddCart(product)}
                   >
-                    <i className="fas fa-basket-shopping"></i> {t.home.add} {t.header.cart}
+                    <i className="fas fa-basket-shopping"></i> {stockInfo.disabled ? (t.product.unavailable || "Unavailable") : `${t.home.add} ${t.header.cart}`}
                   </button>
                 )}
               </div>
@@ -391,6 +406,17 @@ export default function ProductDetailPage({ product, onBack, onAddCart, onDecrea
                       {product.reviews && <span>({product.reviews} {t.product.reviews})</span>}
                     </span>
                   )}
+                </div>
+                <div className="pdp-detail-row">
+                  <span className="pdp-detail-pill">
+                    <i className="fas fa-truck"></i> {deliveryText}
+                  </span>
+                  <span className="pdp-detail-pill">
+                    <i className="fas fa-weight-hanging"></i> {unitLabel}
+                  </span>
+                  <span className={`pdp-detail-pill ${stockInfo.klass}`}>
+                    <i className="fas fa-check-circle"></i> {stockInfo.text}
+                  </span>
                 </div>
                 <div className="pdp-prices">
                   <span className="pdp-price">

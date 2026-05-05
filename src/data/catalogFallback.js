@@ -10,6 +10,10 @@ function withCatalogMeta(product, category, index) {
     _cat: product._cat || category,
     _index: product._index ?? index,
     _uid: product._uid || `${product._cat || category}_${product._index ?? index}`,
+    stock: product.stock ?? 18,
+    inStock: product.inStock !== false,
+    delivery: product.delivery || (product.badge?.toLowerCase() === "sale" ? "10 min" : "Today 6PM"),
+    standard: product.standard || "1 unit",
   };
 }
 

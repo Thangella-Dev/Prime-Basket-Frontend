@@ -522,12 +522,20 @@ export default function HomePage({
     const qty = inCart ? inCart.quantity : 0;
     const isWished = wishlist.some((w) => w._uid === p._uid);
     const translatedName = getTranslatedName(p.name);
+    const deliveryText = p.delivery || (p.oldPrice ? "10 min" : "Today 6PM");
+    const unitLabel = p.standard || p.unit || p.quantity || "1 unit";
+    const stockInfo = p.inStock === false
+      ? { text: t.product.outOfStock, klass: "outofstock", disabled: true }
+      : p.stock != null && p.stock <= 3
+        ? { text: `Only ${p.stock} left`, klass: "warning", disabled: false }
+        : { text: t.product.inStock || "In Stock", klass: "instock", disabled: false };
 
     return (
       <div className="pcard" data-cat={p._cat} style={{ cursor: "pointer" }} onClick={() => onOpenProduct && onOpenProduct(p)}>
         <span className={`pbadge ${BADGE_CLASSES[idx % BADGE_CLASSES.length]}`}>
           {t.badges?.[p.badge?.toLowerCase()] || p.badge || (p.oldPrice ? t.badges?.sale : t.badges?.new) || "Sale"}
         </span>
+        <span className="delivery-badge">{deliveryText}</span>
         <button
           className="pwish"
           style={isWished ? { opacity: 1, background: "#ff3b81", color: "#fff" } : {}}
@@ -543,6 +551,7 @@ export default function HomePage({
         </div>
         <div className="pbrand">{p.brand}</div>
         <div className="pname">{translatedName}</div>
+        <div className="pweight">{unitLabel}</div>
         {p.stars != null && (
           <div className="pstars">★ {p.stars} {p.reviews && <span>({p.reviews})</span>}</div>
         )}
@@ -560,6 +569,7 @@ export default function HomePage({
             </span>
           )}
         </div>
+        <div className={`pstock ${stockInfo.klass}`}>{stockInfo.text}</div>
         <div className="p-action-row" onClick={(e) => e.stopPropagation()}>
           {qty > 0 ? (
             <div
@@ -594,6 +604,7 @@ export default function HomePage({
           ) : (
             <button
               className="padd"
+              disabled={stockInfo.disabled}
               onClick={() => onAddCart && onAddCart(p)}
               style={{ marginTop: "8px" }}
             >

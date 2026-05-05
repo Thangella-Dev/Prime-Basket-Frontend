@@ -31,7 +31,7 @@ understand exactly what changed, what is ready, what still depends on backend/cl
    Production-readiness work completed in the frontend, deployment changes, env usage, and security-related improvements.
 
 5. `05_SEO_and_Geo_SEO_Improvements.md`
-   URL structure, metadata, structured data, sitemap, robots, manifest, geo SEO, and social sharing improvements.
+   URL structure, metadata, structured data, sitemap, robots, manifest, geo SEO, and social sharing improvements
 
 6. `06_Backend_Connection_Requirements.md`
    What backend services are still required, how they should connect, and what contracts/config are needed next.

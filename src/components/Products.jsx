@@ -118,6 +118,13 @@ function Products({ category, onAddCart, language = "en" }) {
           ) : (
             products.map((item, index) => {
               const translatedName = getTranslatedName(item.name);
+              const deliveryText = item.delivery || "Free Delivery";
+              const unitLabel = item.standard || item.unit || item.quantity || "1 unit";
+              const stockInfo = item.inStock === false
+                ? { text: t.product.outOfStock, klass: "outofstock", disabled: true }
+                : item.stock != null && item.stock <= 3
+                  ? { text: `Only ${item.stock} left`, klass: "warning", disabled: false }
+                  : { text: t.product.inStock || "In Stock", klass: "instock", disabled: false };
               return (
                 <div key={index} className="pcard">
                   {item.badge && (
@@ -125,6 +132,7 @@ function Products({ category, onAddCart, language = "en" }) {
                       {t.badges?.[item.badge.toLowerCase()] || item.badge}
                     </span>
                   )}
+                  <span className="delivery-badge">{deliveryText}</span>
                   <button className="pwish">
                     <i className="far fa-heart"></i>
                   </button>
@@ -138,23 +146,22 @@ function Products({ category, onAddCart, language = "en" }) {
                   </div>
                   <div className="pbrand">{item.brand}</div>
                   <div className="pname">{translatedName}</div>
+                  <div className="pweight">{unitLabel}</div>
                   {item.stars != null && (
                     <div className="pstars">
                       ★ {item.stars} {item.reviews && <span>({item.reviews})</span>}
                     </div>
                   )}
-                  <div className="pprice">
-                    <span className="pnew">{item.price}</span>
-                    {item.oldPrice && (
-                      <span className="pold">{item.oldPrice}</span>
-                    )}
+                  <div className={"pstock " + stockInfo.klass}>{stockInfo.text}</div>
+                  <div className="p-action-row" style={{ marginTop: 8 }}>
+                    <button
+                      className="padd"
+                      disabled={stockInfo.disabled}
+                      onClick={() => onAddCart && onAddCart(item)}
+                    >
+                      <i className="fas fa-basket-shopping"></i> {stockInfo.disabled ? (t.product.unavailable || "Unavailable") : (t.home.add || "Add")}
+                    </button>
                   </div>
-                  <button
-                    className="padd"
-                    onClick={() => onAddCart && onAddCart(item)}
-                  >
-                    <i className="fas fa-basket-shopping"></i> {t.home.add || "Add"}
-                  </button>
                 </div>
               );
             })

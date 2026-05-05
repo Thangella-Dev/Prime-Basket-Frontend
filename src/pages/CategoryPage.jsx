@@ -1270,6 +1270,13 @@ export default function CategoryPage({
                     return name;
                   };
                   const translatedName = getTranslatedName(item.name);
+                  const deliveryText = item.delivery || (item.oldPrice ? "10 min" : "Today 6PM");
+                  const unitLabel = item.standard || item.unit || item.quantity || "1 unit";
+                  const stockInfo = item.inStock === false
+                    ? { text: t.product.outOfStock, klass: "outofstock", disabled: true }
+                    : item.stock != null && item.stock <= 3
+                      ? { text: `Only ${item.stock} left`, klass: "warning", disabled: false }
+                      : { text: t.product.inStock || "In Stock", klass: "instock", disabled: false };
                   return (
                     <div
                       key={item._uid}
@@ -1286,6 +1293,7 @@ export default function CategoryPage({
                         </span>
                       ) : null}
 
+                      <span className="delivery-badge">{deliveryText}</span>
                       <button
                         className="pwish"
                         style={isWished ? { opacity: 1, background: "#ff3b81", color: "#fff" } : {}}
@@ -1296,6 +1304,7 @@ export default function CategoryPage({
                       <div className="pimg"><img src={item.imageUrl} alt={translatedName} loading="lazy" /></div>
                       <div className="pbrand">{item.brand}</div>
                       <div className="pname">{translatedName}</div>
+                      <div className="pweight">{unitLabel}</div>
                       {item.stars != null && (
                         <div className="pstars">
                           <i className="fas fa-star" style={{ color: "#f59e0b" }} /> {item.stars}{item.reviews && <span> ({item.reviews})</span>}
@@ -1311,6 +1320,7 @@ export default function CategoryPage({
                           </span>
                         )}
                       </div>
+                      <div className={`pstock ${stockInfo.klass}`}>{stockInfo.text}</div>
                       <div className="p-action-row" onClick={(e) => e.stopPropagation()}>
                         {qty > 0 ? (
                           <div className="qty-control" style={{
@@ -1342,6 +1352,7 @@ export default function CategoryPage({
                         ) : (
                           <button
                             className="padd"
+                            disabled={stockInfo.disabled}
                             onClick={() => onAddCart && onAddCart(item)}
                             style={{ marginTop: "8px" }}
                           >
